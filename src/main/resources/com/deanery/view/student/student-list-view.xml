@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://StudentListView.title"
+      focusComponent="studentsDataGrid">
+    <data readOnly="true">
+        <collection id="studentsDc" class="com.deanery.entity.Student">
+            <fetchPlan extends="_base">
+                <property name="group" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="studentsDl">
+                <query><![CDATA[select e from Student e order by e.lastName, e.firstName]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="studentsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createBtn" action="studentsDataGrid.create"/>
+            <button id="editBtn" action="studentsDataGrid.edit"/>
+            <button id="removeBtn" action="studentsDataGrid.remove"/>
+            <simplePagination id="pagination" dataLoader="studentsDl"/>
+        </hbox>
+        <dataGrid id="studentsDataGrid" width="100%" minHeight="20em" dataContainer="studentsDc">
+            <actions>
+                <action id="create" type="list_create"/>
+                <action id="edit" type="list_edit"/>
+                <action id="remove" type="list_remove"/>
+            </actions>
+            <columns>
+                <column property="lastName"/>
+                <column property="firstName"/>
+                <column property="middleName"/>
+                <column property="group"/>
+                <column property="recordBookNumber"/>
+                <column property="status"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectBtn" action="selectAction"/>
+            <button id="discardBtn" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

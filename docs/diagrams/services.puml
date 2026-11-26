@@ -1,0 +1,86 @@
+@startuml Service_Classes
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam classBackgroundColor #F7F9FC
+skinparam classBorderColor #2C5E9E
+skinparam classHeaderBackgroundColor #2C5E9E
+skinparam classHeaderFontColor #FFFFFF
+skinparam classAttributeIconSize 0
+hide circle
+
+class StudentGpaService <<@Service>> {
+  + getGrades(Student) : List<Grade>
+  + calculateAverageGrade(Student) : Double
+  + calculateGroupAverage(StudentGroup, Integer) : Double
+  + formatAverage(Double) : String
+  + hasDebt(Student) : boolean
+}
+
+class ExamService <<@Service>> {
+  + scheduleExam(Exam) : Exam
+  + syncCalendarEvent(Exam) : void
+}
+
+class CourseWorkService <<@Service>> {
+  + assignCourseWork(CourseWork) : CourseWork
+  + createDeadlineEvent(CourseWork) : void
+}
+
+class DebtService <<@Service>> {
+  + findOpenDebts() : List<Debt>
+  + findAllDebts() : List<Debt>
+  + generateDebts(StudentGroup, Integer) : List<Debt>
+  + resolve(Debt) : Debt
+}
+
+class CalendarService <<@Service>> {
+  + createEvent(...) : CalendarEvent
+  + updateEvent(...) : CalendarEvent
+  + findEvents(LocalDate, LocalDate) : List<CalendarEvent>
+  + findAllEvents() : List<CalendarEvent>
+}
+
+class DebtReportService <<@Service>> {
+  + generateOpenDebtsReport(StudentGroup) : byte[]
+  - buildPdf(...) : byte[]
+  - loadFont(String) : BaseFont
+}
+
+class DemoDataInitializer <<@Component>> {
+  + onApplicationStarted(ApplicationStartedEvent) : void
+  - initData() : void
+}
+
+interface DataManager <<Jmix>> {
+  + load(Class) : ...
+  + save(entity) : entity
+}
+
+interface SystemAuthenticator <<Jmix>> {
+  + runWithSystem(Runnable)
+}
+
+StudentGpaService --> DataManager
+DebtService --> DataManager
+CalendarService --> DataManager
+ExamService --> DataManager
+ExamService --> CalendarService
+CourseWorkService --> DataManager
+CourseWorkService --> CalendarService
+DebtReportService --> DebtService
+DemoDataInitializer --> DataManager
+DemoDataInitializer --> SystemAuthenticator
+DemoDataInitializer ..> ExamService
+DemoDataInitializer ..> CourseWorkService
+DemoDataInitializer ..> DebtService
+
+note right of StudentGpaService
+  Средний балл = среднее арифметическое
+  непустых значений оценок (Grade.value).
+end note
+note right of DebtReportService
+  Генерация PDF через OpenPDF (com.lowagie),
+  встроенный шрифт DejaVuSans → кириллица.
+end note
+@enduml

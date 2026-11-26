@@ -1,0 +1,168 @@
+@startuml Domain_Classes
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam classBackgroundColor #F7F9FC
+skinparam classBorderColor #2C5E9E
+skinparam classHeaderBackgroundColor #2C5E9E
+skinparam classHeaderFontColor #FFFFFF
+skinparam classAttributeIconSize 0
+hide circle
+
+abstract class BaseEntity <<@MappedSuperclass>> {
+  - id : UUID {id}
+  - version : Integer {version}
+  - createdBy : String
+  - createdDate : OffsetDateTime
+  - lastModifiedBy : String
+  - lastModifiedDate : OffsetDateTime
+  - deletedBy : String
+  - deletedDate : OffsetDateTime
+}
+
+class StudentGroup {
+  - name : String
+  - courseYear : Integer
+  - specialty : String
+  - faculty : String
+}
+
+class Discipline {
+  - name : String
+  - code : String
+  - credits : Integer
+  - department : String
+}
+
+class Student {
+  - lastName : String
+  - firstName : String
+  - middleName : String
+  - recordBookNumber : String
+  - enrollmentYear : Integer
+  - status : StudentStatus
+  - group : StudentGroup
+  + getFullName() : String {instanceName}
+}
+
+class Grade {
+  - student : Student
+  - discipline : Discipline
+  - semester : Integer
+  - controlType : ControlType
+  - value : Integer
+  - gradeDate : LocalDate
+  - teacher : String
+}
+
+class CourseWork {
+  - student : Student
+  - discipline : Discipline
+  - semester : Integer
+  - topic : String
+  - supervisor : String
+  - issueDate : LocalDate
+  - dueDate : LocalDate
+  - status : CourseWorkStatus
+  - grade : Integer
+}
+
+class Exam {
+  - discipline : Discipline
+  - group : StudentGroup
+  - examDateTime : LocalDateTime
+  - room : String
+  - examiner : String
+  - controlType : ControlType
+  - calendarEvent : CalendarEvent
+}
+
+class Debt {
+  - student : Student
+  - discipline : Discipline
+  - semester : Integer
+  - kind : DebtKind
+  - detectedDate : LocalDate
+  - resolved : Boolean
+  - note : String
+}
+
+class CalendarEvent {
+  - title : String
+  - description : String
+  - startDateTime : LocalDateTime
+  - endDateTime : LocalDateTime
+  - allDay : Boolean
+  - eventType : CalendarEventType
+  - group : StudentGroup
+  - discipline : Discipline
+}
+
+class User {
+  - username : String
+  - password : String
+  - firstName : String
+  - lastName : String
+  - email : String
+  - active : Boolean
+}
+
+enum StudentStatus {
+  ACTIVE
+  ACADEMIC_LEAVE
+  EXPELLED
+  GRADUATED
+}
+enum ControlType {
+  EXAM
+  CREDIT
+  DIFFERENTIATED_CREDIT
+  COURSEWORK
+}
+enum CourseWorkStatus {
+  ASSIGNED
+  SUBMITTED
+  DEFENDED
+  FAILED
+}
+enum DebtKind {
+  EXAM
+  CREDIT
+  COURSEWORK
+}
+enum CalendarEventType {
+  EXAM
+  COURSEWORK_DEADLINE
+  OTHER
+}
+
+BaseEntity <|-- StudentGroup
+BaseEntity <|-- Discipline
+BaseEntity <|-- Student
+BaseEntity <|-- Grade
+BaseEntity <|-- CourseWork
+BaseEntity <|-- Exam
+BaseEntity <|-- Debt
+BaseEntity <|-- CalendarEvent
+
+StudentGroup "1" o-- "*" Student : group
+Student "1" -- "*" Grade : student
+Discipline "1" -- "*" Grade : discipline
+Student "1" -- "*" CourseWork : student
+Discipline "1" -- "*" CourseWork : discipline
+StudentGroup "1" -- "*" Exam : group
+Discipline "1" -- "*" Exam : discipline
+Exam "0..1" o-- "0..1" CalendarEvent : calendarEvent
+Student "1" -- "*" Debt : student
+Discipline "1" -- "*" Debt : discipline
+StudentGroup "0..1" -- "*" CalendarEvent : group
+Discipline "0..1" -- "*" CalendarEvent : discipline
+
+Student ..> StudentStatus
+Grade ..> ControlType
+Exam ..> ControlType
+CourseWork ..> CourseWorkStatus
+Debt ..> DebtKind
+CalendarEvent ..> CalendarEventType
+User ..|> io.jmix.security.authentication.JmixUserDetails
+@enduml

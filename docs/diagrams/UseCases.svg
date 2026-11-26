@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="773px" preserveAspectRatio="none" style="width:844px;height:773px;" version="1.1" viewBox="0 0 844 773" width="844px" zoomAndPan="magnify"><defs/><g><!--MD5=[3be24a8bac803e2e347e1f86943c23a2]
+cluster Аналитическая платформа Деканат--><rect fill="#FFFFFF" height="612" style="stroke: #000000; stroke-width: 1.5;" width="640" x="193" y="41.15"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="258" x="384" y="54.2887">Аналитическая платформа Деканат</text><ellipse cx="331.1501" cy="243.18" fill="#FEFECE" rx="68.1501" ry="16.03" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="110" x="276.1501" y="246.6644">Войти в систему</text><ellipse cx="331.2289" cy="320.9958" fill="#FEFECE" rx="122.2289" ry="26.8458" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="228" x="217.2289" y="324.4802">Справочники: группы, дисциплины</text><ellipse cx="331.2382" cy="396.9976" fill="#FEFECE" rx="57.2382" ry="13.8476" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="83" x="289.7382" y="400.482">Учёт оценок</text><ellipse cx="330.847" cy="545.3194" fill="#FEFECE" rx="76.347" ry="17.6694" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="129" x="266.347" y="548.8038">Назначить экзамен</text><ellipse cx="330.8726" cy="468.9245" fill="#FEFECE" rx="101.8726" ry="22.7745" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="185" x="238.3726" y="472.4089">Назначить курсовую работу</text><ellipse cx="331.0725" cy="92.0645" fill="#FEFECE" rx="82.5725" ry="18.9145" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="143" x="259.5725" y="95.5489">Просмотр ведомости</text><ellipse cx="330.7787" cy="617.1057" fill="#FEFECE" rx="85.2787" ry="19.4557" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="149" x="256.2787" y="620.5901">Учёт задолженностей</text><ellipse cx="720.8199" cy="608.214" fill="#FEFECE" rx="95.8199" ry="21.564" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="172" x="634.8199" y="611.6984">Сформировать PDF-отчёт</text><ellipse cx="721.2275" cy="469.2955" fill="#FEFECE" rx="81.2275" ry="18.6455" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="140" x="651.2275" y="472.7799">Просмотр календаря</text><ellipse cx="331.2462" cy="169.2992" fill="#FEFECE" rx="103.7462" ry="23.1492" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="189" x="236.7462" y="172.7836">Управление пользователями</text><!--MD5=[0f344d8d8da5533e59ff00e864a0a13d]
+entity emp--><ellipse cx="76" cy="316.65" fill="#FEFECE" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M76,324.65 L76,351.65 M63,332.65 L89,332.65 M76,351.65 L63,366.65 M76,351.65 L89,366.65 " fill="none" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="140" x="6" y="380.2887">Сотрудник деканата</text><!--MD5=[def2163407e76fafee1657dbff49d66e]
+entity stu--><ellipse cx="76" cy="63.65" fill="#FEFECE" rx="8" ry="8" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M76,71.65 L76,98.65 M63,79.65 L89,79.65 M76,98.65 L63,113.65 M76,98.65 L89,113.65 " fill="none" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="136" x="8" y="127.2887">Студент (просмотр)</text><!--MD5=[61632c26857e711ef662ca9829b84f1e]
+link emp to UC1--><path d="M128.56,307.1 C145.81,295.79 165.6,284.26 185,276.15 C211.13,265.22 241.48,257.6 267.65,252.46 " fill="none" id="emp-&gt;UC1" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="272.82,251.46,263.2263,249.2326,267.9101,252.4048,264.7379,257.0885,272.82,251.46" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[8d0044be4567b877efe07c830f2fb709]
+link emp to UC2--><path d="M146.13,338.59 C166.94,336.62 190.38,334.39 213.38,332.21 " fill="none" id="emp-&gt;UC2" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="218.59,331.72,209.2526,328.5875,213.6123,332.192,210.0078,336.5518,218.59,331.72" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[21748233b9e3f4d4b99814bd7a381c46]
+link emp to UC3--><path d="M146.13,359.36 C189.12,368.19 243.32,379.33 281.7,387.22 " fill="none" id="emp-&gt;UC3" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="286.78,388.26,278.7616,382.5411,281.881,387.2602,277.1619,390.3796,286.78,388.26" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[e9e67b459121e67001bde1d261f7c625]
+link emp to UC4--><path d="M92.23,383.39 C109.23,421.1 140.34,477.54 185,509.15 C205.36,523.56 230.88,532.22 254.82,537.42 " fill="none" id="emp-&gt;UC4" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="259.9,538.48,251.901,532.7341,255.0044,537.4637,250.2748,540.5671,259.9,538.48" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[8be7a74a21975f40bdfff563df009881]
+link emp to UC5--><path d="M118.86,383.32 C137.91,399.04 161.44,416.31 185,428.15 C205.21,438.3 228.31,446.27 250.04,452.38 " fill="none" id="emp-&gt;UC5" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="254.95,453.73,247.3336,447.4857,250.1292,452.4036,245.2113,455.1991,254.95,453.73" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[1a4a00f9e2612a4fa8dcad5d475c2f24]
+link emp to UC6--><path d="M85.45,307.14 C98.35,258.23 127.72,174.1 185,128.15 C202.96,113.74 225.91,104.99 248.22,99.71 " fill="none" id="emp-&gt;UC6" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="253.26,98.58,243.6,96.6606,248.3828,99.6813,245.3621,104.4641,253.26,98.58" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[c84976067ad5ebba6e436576391b2dae]
+link emp to UC7--><path d="M83.97,383.49 C95.54,435.87 123.78,529.11 185,580.15 C202.25,594.53 224.39,603.42 246.15,608.88 " fill="none" id="emp-&gt;UC7" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="251.08,610.07,243.252,604.0932,246.2161,608.9113,241.398,611.8754,251.08,610.07" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[68f2b3106e71261dde5b0985be51c1e3]
+link emp to UC8--><path d="M77.26,383.18 C80.02,450.98 96.72,591.49 185,654.15 C336.54,761.71 576.46,673.87 675.24,629.72 " fill="none" id="emp-&gt;UC8" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="679.84,627.65,669.9913,627.7071,675.2828,629.7072,673.2828,634.9987,679.84,627.65" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[b42762ffe6b4aeb41c0e2bddd9075218]
+link emp to UC9--><path d="M89.93,306.95 C116.18,229.93 174.15,62.69 185,55.15 C282.82,-12.81 348.41,-1.85 453,55.15 C612.88,142.28 691.49,370.8 713.44,445.29 " fill="none" id="emp-&gt;UC9" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="714.92,450.39,716.24,440.63,713.52,445.59,708.56,442.87,714.92,450.39" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[a602f8fb08944b52891aae2aa051fa1e]
+link emp to UC10--><path d="M98,307.03 C116.89,276.22 147.41,234.02 185,209.15 C201.97,197.92 222.03,189.83 241.74,183.99 " fill="none" id="emp-&gt;UC10" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="246.74,182.56,236.9874,181.1864,241.9324,183.9336,239.1852,188.8786,246.74,182.56" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[b1a8108624797285d0036bf7f05c3521]
+link stu to UC6--><path d="M144.14,92.15 C174.43,92.15 210.59,92.15 242.94,92.15 " fill="none" id="stu-&gt;UC6" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="248.1,92.15,239.1,88.15,243.1,92.15,239.1,96.15,248.1,92.15" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[553f9b986593943f6e01085dcf166857]
+link UC4 to UC9--><path d="M389.67,533.85 C460.17,520.04 579.26,496.72 653.54,482.17 " fill="none" id="UC4-&gt;UC9" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="658.81,481.13,649.2101,478.9296,653.9027,482.0886,650.7438,486.7812,658.81,481.13" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="110" x="484" y="491.2887">include: событие</text><!--MD5=[987d054697df763fb7c1b557c5f7d855]
+link UC5 to UC9--><path d="M433.18,469.15 C495.74,469.15 575.13,469.15 634.53,469.15 " fill="none" id="UC5-&gt;UC9" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="639.85,469.15,630.85,465.15,634.85,469.15,630.85,473.15,639.85,469.15" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="110" x="484" y="466.2887">include: дедлайн</text><!--MD5=[504a2df40e7b84c805451b7a1e35c121]
+link UC7 to UC8--><path d="M416.19,615.2 C476.13,613.8 556.93,611.93 620.13,610.46 " fill="none" id="UC7-&gt;UC8" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="625.42,610.34,616.3309,606.5467,620.4213,610.4543,616.5138,614.5446,625.42,610.34" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="43" x="517.5" y="608.2887">extend</text><!--MD5=[e1b2f57786f41dd7e5f36ef686b8a695]
+@startuml UseCases
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam shadowing false
+left to right direction
+
+actor "Сотрудник деканата" as emp
+actor "Студент (просмотр)" as stu
+
+rectangle "Аналитическая платформа Деканат" {
+  (Войти в систему) as UC1
+  (Справочники: группы, дисциплины) as UC2
+  (Учёт оценок) as UC3
+  (Назначить экзамен) as UC4
+  (Назначить курсовую работу) as UC5
+  (Просмотр ведомости) as UC6
+  (Учёт задолженностей) as UC7
+  (Сформировать PDF-отчёт) as UC8
+  (Просмотр календаря) as UC9
+  (Управление пользователями) as UC10
+}
+
+emp - -> UC1
+emp - -> UC2
+emp - -> UC3
+emp - -> UC4
+emp - -> UC5
+emp - -> UC6
+emp - -> UC7
+emp - -> UC8
+emp - -> UC9
+emp - -> UC10
+stu - -> UC6
+
+UC4 ..> UC9 : include: событие
+UC5 ..> UC9 : include: дедлайн
+UC7 ..> UC8 : extend
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 13:22:07 MSK 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.12.1+1-LTS
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

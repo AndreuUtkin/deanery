@@ -1,0 +1,41 @@
+@startuml Sequence_Exam_Calendar
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam shadowing false
+autonumber
+
+actor "Секретарь<br/>(деканат)" as user
+participant "ExamDetailView" as view
+participant "ExamService" as examsvc
+participant "CalendarService" as calsvc
+participant "DataManager" as dm
+database "PostgreSQL" as db
+
+user -> view : заполняет экзамен\n(дисциплина, группа, дата, аудитория)
+user -> view : «Сохранить»
+view -> examsvc : scheduleExam(exam)
+activate examsvc
+examsvc -> dm : save(exam)
+dm -> db : INSERT/UPDATE exam
+examsvc -> examsvc : syncCalendarEvent(exam)
+
+alt у экзамена ещё нет события
+  examsvc -> calsvc : createEvent(title,\nstart=дата экзамена, end=+1ч30,\nEXAM, группа, дисциплина)
+  calsvc -> dm : save(CalendarEvent)
+  dm -> db : INSERT calendar_event
+  examsvc -> exam : setCalendarEvent(event)
+else событие уже есть
+  examsvc -> calsvc : updateEvent(event, ...)
+end
+
+examsvc -> dm : save(exam)  ' сохранить ссылку на событие
+dm -> db : UPDATE exam.calendar_event_id
+deactivate examsvc
+view -> user : уведомление «Сохранено»,\nзакрытие окна
+
+note over calsvc
+  Так же формируется событие-дедлайн
+  при назначении курсовой работы
+  (CourseWorkService.createDeadlineEvent).
+end note
+@enduml

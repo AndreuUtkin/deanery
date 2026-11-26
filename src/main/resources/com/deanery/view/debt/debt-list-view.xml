@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://DebtListView.title"
+      focusComponent="debtsDataGrid">
+    <data readOnly="true">
+        <collection id="debtsDc" class="com.deanery.entity.Debt">
+            <fetchPlan extends="_base">
+                <property name="student" fetchPlan="_base">
+                    <property name="group" fetchPlan="_base"/>
+                </property>
+                <property name="discipline" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="debtsDl">
+                <query><![CDATA[select e from Debt e where (e.resolved = false or e.resolved is null)
+                    order by e.student.lastName]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="debtsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createBtn" action="debtsDataGrid.create"/>
+            <button id="editBtn" action="debtsDataGrid.edit"/>
+            <button id="removeBtn" action="debtsDataGrid.remove"/>
+            <button id="printDebtsBtn" text="msg://printDebts.text" icon="PRINT"/>
+            <simplePagination id="pagination" dataLoader="debtsDl"/>
+        </hbox>
+        <dataGrid id="debtsDataGrid" width="100%" minHeight="20em" dataContainer="debtsDc">
+            <actions>
+                <action id="create" type="list_create"/>
+                <action id="edit" type="list_edit"/>
+                <action id="remove" type="list_remove"/>
+            </actions>
+            <columns>
+                <column property="student"/>
+                <column property="discipline"/>
+                <column property="semester"/>
+                <column property="kind"/>
+                <column property="detectedDate"/>
+                <column property="note"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectBtn" action="selectAction"/>
+            <button id="discardBtn" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu">
+
+    <menu id="analysis" title="Аналитика" opened="true">
+        <item view="VedomostView" title="Ведомость"/>
+        <item view="Student.list" title="Студенты"/>
+        <item view="Grade.list" title="Оценки"/>
+        <item view="Debt.list" title="Задолженности"/>
+        <item view="CalendarView" title="Календарь"/>
+    </menu>
+
+    <menu id="study" title="Учебный процесс" opened="true">
+        <item view="StudentGroup.list" title="Группы"/>
+        <item view="Discipline.list" title="Дисциплины"/>
+        <item view="CourseWork.list" title="Курсовые работы"/>
+        <item view="Exam.list" title="Экзамены"/>
+    </menu>
+
+    <menu id="system" title="Система">
+        <item view="User.list" title="Пользователи"/>
+    </menu>
+
+</menu-config>

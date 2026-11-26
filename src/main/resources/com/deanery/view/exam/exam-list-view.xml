@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://ExamListView.title"
+      focusComponent="examsDataGrid">
+    <data readOnly="true">
+        <collection id="examsDc" class="com.deanery.entity.Exam">
+            <fetchPlan extends="_base">
+                <property name="discipline" fetchPlan="_base"/>
+                <property name="group" fetchPlan="_base"/>
+                <property name="calendarEvent" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="examsDl">
+                <query><![CDATA[select e from Exam e order by e.examDateTime]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="examsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createBtn" action="examsDataGrid.create"/>
+            <button id="editBtn" action="examsDataGrid.edit"/>
+            <button id="removeBtn" action="examsDataGrid.remove"/>
+            <simplePagination id="pagination" dataLoader="examsDl"/>
+        </hbox>
+        <dataGrid id="examsDataGrid" width="100%" minHeight="20em" dataContainer="examsDc">
+            <actions>
+                <action id="create" type="list_create"/>
+                <action id="edit" type="list_edit"/>
+                <action id="remove" type="list_remove"/>
+            </actions>
+            <columns>
+                <column property="discipline"/>
+                <column property="group"/>
+                <column property="controlType"/>
+                <column property="examDateTime"/>
+                <column property="room"/>
+                <column property="examiner"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectBtn" action="selectAction"/>
+            <button id="discardBtn" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://GradeListView.title"
+      focusComponent="gradesDataGrid">
+    <data readOnly="true">
+        <collection id="gradesDc" class="com.deanery.entity.Grade">
+            <fetchPlan extends="_base">
+                <property name="student" fetchPlan="_base"/>
+                <property name="discipline" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="gradesDl">
+                <query><![CDATA[select e from Grade e order by e.student.lastName, e.semester]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="gradesDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createBtn" action="gradesDataGrid.create"/>
+            <button id="editBtn" action="gradesDataGrid.edit"/>
+            <button id="removeBtn" action="gradesDataGrid.remove"/>
+            <simplePagination id="pagination" dataLoader="gradesDl"/>
+        </hbox>
+        <dataGrid id="gradesDataGrid" width="100%" minHeight="20em" dataContainer="gradesDc">
+            <actions>
+                <action id="create" type="list_create"/>
+                <action id="edit" type="list_edit"/>
+                <action id="remove" type="list_remove"/>
+            </actions>
+            <columns>
+                <column property="student"/>
+                <column property="discipline"/>
+                <column property="semester"/>
+                <column property="controlType"/>
+                <column property="value"/>
+                <column property="gradeDate"/>
+                <column property="teacher"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectBtn" action="selectAction"/>
+            <button id="discardBtn" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

@@ -1,0 +1,36 @@
+@startuml Sequence_Debt_PDF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam shadowing false
+autonumber
+
+actor "Сотрудник<br/>деканата" as user
+participant "DebtListView" as view
+participant "DebtReportService" as repsvc
+participant "DebtService" as debtsvc
+participant "DataManager" as dm
+database "PostgreSQL" as db
+participant "OpenPDF" as pdf
+participant "Downloader<br/>(Jmix)" as dl
+
+user -> view : нажимает «Отчёт PDF»
+view -> repsvc : generateOpenDebtsReport(null)
+activate repsvc
+repsvc -> debtsvc : findOpenDebts()
+debtsvc -> dm : load(Grade/Debt)\nwhere resolved = false
+dm -> db : SELECT ...
+db --> dm : строки задолженностей
+dm --> debtsvc : List<Debt>
+debtsvc --> repsvc : List<Debt>
+
+repsvc -> pdf : создать Document(A4, landscape)
+repsvc -> repsvc : loadFont("fonts/DejaVuSans.ttf")
+repsvc -> pdf : заголовок + PdfPTable (7 столбцов)
+repsvc -> pdf : строки (ФИО, группа, дисциплина,\nсеместр, вид, дата)
+pdf --> repsvc : byte[] (%PDF-...)
+deactivate repsvc
+
+repsvc --> view : byte[] pdf
+view -> dl : download(pdf, "academic-debts-<дата>.pdf", PDF)
+dl --> user : скачивание файла в браузере
+@enduml

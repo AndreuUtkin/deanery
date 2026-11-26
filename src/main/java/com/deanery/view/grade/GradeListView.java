@@ -1,0 +1,18 @@
+package com.deanery.view.grade;
+
+import com.deanery.entity.Grade;
+import com.deanery.view.main.MainView;
+import com.vaadin.flow.router.Route;
+import io.jmix.flowui.view.DialogMode;
+import io.jmix.flowui.view.LookupComponent;
+import io.jmix.flowui.view.StandardListView;
+import io.jmix.flowui.view.ViewController;
+import io.jmix.flowui.view.ViewDescriptor;
+
+@Route(value = "grades", layout = MainView.class)
+@ViewController("Grade.list")
+@ViewDescriptor("grade-list-view.xml")
+@LookupComponent("gradesDataGrid")
+@DialogMode(width = "70em")
+public class GradeListView extends StandardListView<Grade> {
+}

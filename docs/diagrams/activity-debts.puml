@@ -1,0 +1,30 @@
+@startuml Activity_Debts
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam shadowing false
+
+start
+:Выбрать группу (и семестр);
+:Загрузить оценки группы, где value < 3;
+while (есть непросмотренные оценки?) is (да)
+  :Определить вид задолженности
+  по ControlType:
+  EXAM → EXAM, CREDIT/DIFF_CREDIT → CREDIT;
+  if (задолженность уже существует?) then (нет)
+    :Создать Debt
+    (студент, дисциплина, семестр,\nвид, дата обнаружения, note);
+  else (да)
+    :Пропустить (без дублей);
+  endif
+endwhile (нет)
+:Загрузить курсовые группы,\nгде статус = FAILED или grade < 3;
+while (есть непросмотренные курсовые?) is (да)
+  if (задолженность COURSEWORK уже есть?) then (нет)
+    :Создать Debt (COURSEWORK);
+  else (да)
+    :Пропустить;
+  endif
+endwhile (нет)
+:Список созданных задолженностей;
+stop
+@enduml

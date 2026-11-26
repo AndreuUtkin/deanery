@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <!-- STUDENT_GROUP -->
+    <changeSet id="020-1" author="deanery">
+        <createTable tableName="STUDENT_GROUP">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_STUDENT_GROUP"/>
+            </column>
+            <column name="NAME" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="COURSE_YEAR" type="INT"/>
+            <column name="SPECIALTY" type="VARCHAR(255)"/>
+            <column name="FACULTY" type="VARCHAR(255)"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+
+    <!-- DISCIPLINE -->
+    <changeSet id="020-2" author="deanery">
+        <createTable tableName="DISCIPLINE">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_DISCIPLINE"/>
+            </column>
+            <column name="NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CODE" type="VARCHAR(50)"/>
+            <column name="CREDITS" type="INT"/>
+            <column name="DEPARTMENT" type="VARCHAR(255)"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+
+    <!-- STUDENT -->
+    <changeSet id="020-3" author="deanery">
+        <createTable tableName="STUDENT">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_STUDENT"/>
+            </column>
+            <column name="LAST_NAME" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="FIRST_NAME" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="MIDDLE_NAME" type="VARCHAR(100)"/>
+            <column name="RECORD_BOOK_NUMBER" type="VARCHAR(50)"/>
+            <column name="ENROLLMENT_YEAR" type="INT"/>
+            <column name="STATUS" type="VARCHAR(50)"/>
+            <column name="GROUP_ID" type="UUID"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="020-3a" author="deanery">
+        <createIndex indexName="IDX_STUDENT_ON_GROUP" tableName="STUDENT">
+            <column name="GROUP_ID"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- GRADE -->
+    <changeSet id="020-4" author="deanery">
+        <createTable tableName="GRADE">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_GRADE"/>
+            </column>
+            <column name="STUDENT_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DISCIPLINE_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="SEMESTER" type="INT"/>
+            <column name="CONTROL_TYPE" type="VARCHAR(50)"/>
+            <column name="VALUE_" type="INT"/>
+            <column name="GRADE_DATE" type="DATE"/>
+            <column name="TEACHER" type="VARCHAR(255)"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="020-4a" author="deanery">
+        <createIndex indexName="IDX_GRADE_ON_STUDENT" tableName="GRADE">
+            <column name="STUDENT_ID"/>
+        </createIndex>
+        <createIndex indexName="IDX_GRADE_ON_DISCIPLINE" tableName="GRADE">
+            <column name="DISCIPLINE_ID"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- COURSE_WORK -->
+    <changeSet id="020-5" author="deanery">
+        <createTable tableName="COURSE_WORK">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_COURSE_WORK"/>
+            </column>
+            <column name="STUDENT_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DISCIPLINE_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="SEMESTER" type="INT"/>
+            <column name="TOPIC" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="SUPERVISOR" type="VARCHAR(255)"/>
+            <column name="ISSUE_DATE" type="DATE"/>
+            <column name="DUE_DATE" type="DATE"/>
+            <column name="STATUS" type="VARCHAR(50)"/>
+            <column name="GRADE" type="INT"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="020-5a" author="deanery">
+        <createIndex indexName="IDX_COURSE_WORK_ON_STUDENT" tableName="COURSE_WORK">
+            <column name="STUDENT_ID"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- CALENDAR_EVENT -->
+    <changeSet id="020-6" author="deanery">
+        <createTable tableName="CALENDAR_EVENT">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_CALENDAR_EVENT"/>
+            </column>
+            <column name="TITLE" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DESCRIPTION" type="VARCHAR(1000)"/>
+            <column name="START_DATE_TIME" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="END_DATE_TIME" type="timestamp"/>
+            <column name="ALL_DAY" type="BOOLEAN"/>
+            <column name="EVENT_TYPE" type="VARCHAR(50)"/>
+            <column name="GROUP_ID" type="UUID"/>
+            <column name="DISCIPLINE_ID" type="UUID"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="020-6a" author="deanery">
+        <createIndex indexName="IDX_CALENDAR_EVENT_START" tableName="CALENDAR_EVENT">
+            <column name="START_DATE_TIME"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- EXAM -->
+    <changeSet id="020-7" author="deanery">
+        <createTable tableName="EXAM">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_EXAM"/>
+            </column>
+            <column name="DISCIPLINE_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="GROUP_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="EXAM_DATE_TIME" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ROOM" type="VARCHAR(100)"/>
+            <column name="EXAMINER" type="VARCHAR(255)"/>
+            <column name="CONTROL_TYPE" type="VARCHAR(50)"/>
+            <column name="CALENDAR_EVENT_ID" type="UUID"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="EXAM" baseColumnNames="CALENDAR_EVENT_ID"
+                                 constraintName="FK_EXAM_ON_CALENDAR_EVENT"
+                                 referencedTableName="CALENDAR_EVENT" referencedColumnNames="ID"/>
+    </changeSet>
+
+    <!-- DEBT -->
+    <changeSet id="020-8" author="deanery">
+        <createTable tableName="DEBT">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_DEBT"/>
+            </column>
+            <column name="STUDENT_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DISCIPLINE_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="SEMESTER" type="INT"/>
+            <column name="KIND" type="VARCHAR(50)"/>
+            <column name="DETECTED_DATE" type="DATE"/>
+            <column name="RESOLVED" type="BOOLEAN"/>
+            <column name="NOTE" type="VARCHAR(1000)"/>
+            <column name="VERSION" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="VARCHAR(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="020-8a" author="deanery">
+        <createIndex indexName="IDX_DEBT_ON_STUDENT" tableName="DEBT">
+            <column name="STUDENT_ID"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,38 @@
+@startuml UseCases
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam shadowing false
+left to right direction
+
+actor "Сотрудник деканата" as emp
+actor "Студент (просмотр)" as stu
+
+rectangle "Аналитическая платформа Деканат" {
+  (Войти в систему) as UC1
+  (Справочники: группы, дисциплины) as UC2
+  (Учёт оценок) as UC3
+  (Назначить экзамен) as UC4
+  (Назначить курсовую работу) as UC5
+  (Просмотр ведомости) as UC6
+  (Учёт задолженностей) as UC7
+  (Сформировать PDF-отчёт) as UC8
+  (Просмотр календаря) as UC9
+  (Управление пользователями) as UC10
+}
+
+emp --> UC1
+emp --> UC2
+emp --> UC3
+emp --> UC4
+emp --> UC5
+emp --> UC6
+emp --> UC7
+emp --> UC8
+emp --> UC9
+emp --> UC10
+stu --> UC6
+
+UC4 ..> UC9 : include: событие
+UC5 ..> UC9 : include: дедлайн
+UC7 ..> UC8 : extend
+@enduml

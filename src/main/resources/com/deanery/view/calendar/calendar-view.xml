@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://CalendarView.title">
+    <data>
+        <collection id="eventsDc" class="com.deanery.entity.CalendarEvent">
+            <fetchPlan extends="_base">
+                <property name="group" fetchPlan="_base"/>
+                <property name="discipline" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="eventsDl">
+                <query><![CDATA[select e from CalendarEvent e
+                    where e.startDateTime >= :from and e.startDateTime < :to
+                    order by e.startDateTime]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="false"/>
+    </facets>
+    <layout>
+        <hbox id="filterPanel" classNames="buttons-panel" alignItems="END">
+            <datePicker id="monthPicker" label="msg://Calendar.month"/>
+            <button id="refreshBtn" text="msg://Calendar.refresh" icon="REFRESH"/>
+        </hbox>
+        <dataGrid id="eventsGrid" width="100%" minHeight="20em" dataContainer="eventsDc">
+            <columns>
+                <column property="startDateTime"/>
+                <column property="eventType"/>
+                <column property="title"/>
+                <column property="group"/>
+                <column property="discipline"/>
+                <column property="description"/>
+            </columns>
+        </dataGrid>
+    </layout>
+</view>

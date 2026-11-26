@@ -1,0 +1,32 @@
+# ---- Gradle / build ----
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# ---- Jmix / Vaadin generated ----
+.jmix/
+src/main/frontend/generated/
+src/main/bundles/
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+package.json
+
+# ---- IDE / OS ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---- служебное окружения ----
+docs/shot/node_modules/
+*.log
+run_report*.log
+
+# LibreOffice lock
+.~lock.*

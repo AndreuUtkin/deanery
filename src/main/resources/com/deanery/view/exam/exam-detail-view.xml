@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://ExamDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="examDc" class="com.deanery.entity.Exam">
+            <fetchPlan extends="_base">
+                <property name="discipline" fetchPlan="_base"/>
+                <property name="group" fetchPlan="_base"/>
+                <property name="calendarEvent" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="examDc">
+            <entityPicker id="disciplineField" property="discipline">
+                <actions>
+                    <action id="entityLookup" type="entity_lookup"/>
+                    <action id="entityClear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="groupField" property="group">
+                <actions>
+                    <action id="entityLookup" type="entity_lookup"/>
+                    <action id="entityClear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <comboBox id="controlTypeField" property="controlType"/>
+            <dateTimePicker id="examDateTimeField" property="examDateTime"/>
+            <textField id="roomField" property="room"/>
+            <textField id="examinerField" property="examiner"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseBtn" action="saveAction"/>
+            <button id="closeBtn" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

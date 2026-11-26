@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://VedomostView.title">
+    <layout>
+        <hbox id="filterPanel" classNames="buttons-panel" alignItems="END">
+            <entityPicker id="groupField" label="msg://Vedomost.group" metaClass="StudentGroup">
+                <actions>
+                    <action id="entityLookup" type="entity_lookup"/>
+                    <action id="entityClear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="disciplineField" label="msg://Vedomost.discipline" metaClass="Discipline">
+                <actions>
+                    <action id="entityLookup" type="entity_lookup"/>
+                    <action id="entityClear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <textField id="semesterField" label="msg://Vedomost.semester"/>
+            <button id="buildBtn" text="msg://Vedomost.build" icon="REFRESH"/>
+        </hbox>
+        <vbox id="gridBox" width="100%" height="100%"/>
+    </layout>
+</view>

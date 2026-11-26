@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://CourseWorkDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="courseWorkDc" class="com.deanery.entity.CourseWork">
+            <fetchPlan extends="_base">
+                <property name="student" fetchPlan="_base"/>
+                <property name="discipline" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="courseWorkDc">
+            <entityPicker id="studentField" property="student">
+                <actions>
+                    <action id="entityLookup" type="entity_lookup"/>
+                    <action id="entityClear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="disciplineField" property="discipline">
+                <actions>
+                    <action id="entityLookup" type="entity_lookup"/>
+                    <action id="entityClear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <textField id="semesterField" property="semester"/>
+            <textField id="topicField" property="topic"/>
+            <textField id="supervisorField" property="supervisor"/>
+            <datePicker id="issueDateField" property="issueDate"/>
+            <datePicker id="dueDateField" property="dueDate"/>
+            <comboBox id="statusField" property="status"/>
+            <textField id="gradeField" property="grade"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseBtn" action="saveAction"/>
+            <button id="closeBtn" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

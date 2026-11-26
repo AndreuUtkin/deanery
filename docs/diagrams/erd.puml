@@ -1,0 +1,140 @@
+@startuml ERD_Деканат
+' ------------------- ERD (Information Engineering, "вороньи лапки") -------------------
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entityBackgroundColor #F7F9FC
+skinparam entityBorderColor #2C5E9E
+skinparam entityHeaderBackgroundColor #2C5E9E
+skinparam entityHeaderFontColor #FFFFFF
+hide circle
+left to right direction
+
+' ---------- Общие (аудитные) столбцы есть во всех таблицах ----------
+entity "STUDENT_GROUP<br/>Учебная группа" as sg {
+  * ID : uuid <<PK>>
+  --
+  NAME : varchar(100)
+  COURSE_YEAR : int
+  SPECIALTY : varchar(255)
+  FACULTY : varchar(255)
+}
+
+entity "DISCIPLINE<br/>Дисциплина" as disc {
+  * ID : uuid <<PK>>
+  --
+  NAME : varchar(255)
+  CODE : varchar(50)
+  CREDITS : int
+  DEPARTMENT : varchar(255)
+}
+
+entity "STUDENT<br/>Студент" as st {
+  * ID : uuid <<PK>>
+  --
+  * GROUP_ID : uuid <<FK>>
+  LAST_NAME : varchar(100)
+  FIRST_NAME : varchar(100)
+  MIDDLE_NAME : varchar(100)
+  RECORD_BOOK_NUMBER : varchar(50)
+  ENROLLMENT_YEAR : int
+  STATUS : varchar(50)
+}
+
+entity "GRADE<br/>Оценка (ведомость)" as gr {
+  * ID : uuid <<PK>>
+  --
+  * STUDENT_ID : uuid <<FK>>
+  * DISCIPLINE_ID : uuid <<FK>>
+  SEMESTER : int
+  CONTROL_TYPE : varchar(50)
+  VALUE_ : int
+  GRADE_DATE : date
+  TEACHER : varchar(255)
+}
+
+entity "COURSE_WORK<br/>Курсовая работа" as cw {
+  * ID : uuid <<PK>>
+  --
+  * STUDENT_ID : uuid <<FK>>
+  * DISCIPLINE_ID : uuid <<FK>>
+  SEMESTER : int
+  TOPIC : varchar(500)
+  SUPERVISOR : varchar(255)
+  ISSUE_DATE : date
+  DUE_DATE : date
+  STATUS : varchar(50)
+  GRADE : int
+}
+
+entity "EXAM<br/>Экзамен" as ex {
+  * ID : uuid <<PK>>
+  --
+  * DISCIPLINE_ID : uuid <<FK>>
+  * GROUP_ID : uuid <<FK>>
+  CALENDAR_EVENT_ID : uuid <<FK>>
+  EXAM_DATE_TIME : timestamp
+  ROOM : varchar(100)
+  EXAMINER : varchar(255)
+  CONTROL_TYPE : varchar(50)
+}
+
+entity "DEBT<br/>Задолженность" as debt {
+  * ID : uuid <<PK>>
+  --
+  * STUDENT_ID : uuid <<FK>>
+  * DISCIPLINE_ID : uuid <<FK>>
+  SEMESTER : int
+  KIND : varchar(50)
+  DETECTED_DATE : date
+  RESOLVED : boolean
+  NOTE : varchar(1000)
+}
+
+entity "CALENDAR_EVENT<br/>Событие календаря" as ce {
+  * ID : uuid <<PK>>
+  --
+  GROUP_ID : uuid <<FK>>
+  DISCIPLINE_ID : uuid <<FK>>
+  TITLE : varchar(255)
+  START_DATE_TIME : timestamp
+  END_DATE_TIME : timestamp
+  ALL_DAY : boolean
+  EVENT_TYPE : varchar(50)
+  DESCRIPTION : varchar(1000)
+}
+
+entity "USER_<br/>Пользователь" as usr {
+  * ID : uuid <<PK>>
+  --
+  USERNAME : varchar(255) <<unique>>
+  PASSWORD : varchar(255)
+  FIRST_NAME : varchar(255)
+  LAST_NAME : varchar(255)
+  EMAIL : varchar(255)
+  ACTIVE : boolean
+}
+
+' ------------------- Связи -------------------
+sg    ||--o{ st    : "учится (GROUP_ID)"
+disc  ||--o{ gr    : "по дисциплине"
+st    ||--o{ gr    : "получает"
+st    ||--o{ cw    : "выполняет"
+disc  ||--o{ cw    : "по дисциплине"
+disc  ||--o{ ex    : "сдаётся"
+sg    ||--o{ ex    : "у группы"
+ex    }o--o| ce    : "порождает событие"
+st    ||--o{ debt  : "имеет"
+disc  ||--o{ debt  : "по дисциплине"
+sg    ||--o{ ce    : "касается группы"
+disc  ||--o{ ce    : "касается дисциплины"
+
+note bottom of sg
+  Во всех таблицах (кроме USER_ доп. поля) есть
+  стандартные столбцы BaseEntity:
+  VERSION, CREATED_BY, CREATED_DATE,
+  LAST_MODIFIED_BY, LAST_MODIFIED_DATE,
+  DELETED_BY, DELETED_DATE
+end note
+@enduml

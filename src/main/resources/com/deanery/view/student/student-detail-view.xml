@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://StudentDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="studentDc" class="com.deanery.entity.Student">
+            <fetchPlan extends="_base">
+                <property name="group" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="studentDc">
+            <textField id="lastNameField" property="lastName"/>
+            <textField id="firstNameField" property="firstName"/>
+            <textField id="middleNameField" property="middleName"/>
+            <textField id="recordBookField" property="recordBookNumber"/>
+            <textField id="enrollmentYearField" property="enrollmentYear"/>
+            <comboBox id="statusField" property="status"/>
+            <entityPicker id="groupField" property="group">
+                <actions>
+                    <action id="entityLookup" type="entity_lookup"/>
+                    <action id="entityClear" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <textField id="averageGradeField"
+                       label="msg://Student.averageGrade"
+                       readOnly="true"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseBtn" action="saveAction"/>
+            <button id="closeBtn" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

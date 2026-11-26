@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="966px" preserveAspectRatio="none" style="width:1664px;height:966px;" version="1.1" viewBox="0 0 1664 966" width="1664px" zoomAndPan="magnify"><defs/><g><!--MD5=[3c96e6f012177180ce4bbdea3fa56553]
+cluster io.jmix.security.authentication--><polygon fill="#FFFFFF" points="1409,231,1632,231,1639,250.9688,1642,250.9688,1642,319,1409,319,1409,231" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="1409" x2="1639" y1="250.9688" y2="250.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="217" x="1413" y="244.1387">io.jmix.security.authentication</text><!--MD5=[4d9e86c4f44ec48b59860b9f973b8299]
+class io.jmix.security.authentication.JmixUserDetails--><rect fill="#F7F9FC" height="39.9688" id="io.jmix.security.authentication.JmixUserDetails" style="stroke: #2C5E9E; stroke-width: 1.5;" width="101" x="1426.5" y="263"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="101" x="1426.5" y="263"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="95" x="1429.5" y="279.1387">JmixUserDetails</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="1427.5" x2="1526.5" y1="286.9688" y2="286.9688"/><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="1427.5" x2="1526.5" y1="294.9688" y2="294.9688"/><!--MD5=[7d75efcc7d06b347edea0516f6aac1d8]
+class BaseEntity--><rect fill="#F7F9FC" height="165.6875" id="BaseEntity" style="stroke: #2C5E9E; stroke-width: 1.5;" width="229" x="323.5" y="8"/><rect fill="#2C5E9E" height="37.9375" style="stroke: #2C5E9E; stroke-width: 1.5;" width="229" x="323.5" y="8"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="143" x="366.5" y="24.1387">«@MappedSuperclass»</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" font-style="italic" lengthAdjust="spacingAndGlyphs" textLength="66" x="405" y="38.1074">BaseEntity</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="324.5" x2="551.5" y1="45.9375" y2="45.9375"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="88" x="329.5" y="61.0762">-id : UUID {id}</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="171" x="329.5" y="75.0449">-version : Integer {version}</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="116" x="329.5" y="89.0137">-createdBy : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="191" x="329.5" y="102.9824">-createdDate : OffsetDateTime</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="142" x="329.5" y="116.9512">-lastModifiedBy : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="217" x="329.5" y="130.9199">-lastModifiedDate : OffsetDateTime</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="115" x="329.5" y="144.8887">-deletedBy : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="190" x="329.5" y="158.8574">-deletedDate : OffsetDateTime</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="324.5" x2="551.5" y1="165.6875" y2="165.6875"/><!--MD5=[e72959b54ff631db1f2445b1053f2ec2]
+class StudentGroup--><rect fill="#F7F9FC" height="95.8438" id="StudentGroup" style="stroke: #2C5E9E; stroke-width: 1.5;" width="144" x="95" y="235"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="144" x="95" y="235"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="88" x="123" y="251.1387">StudentGroup</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="96" x2="238" y1="258.9688" y2="258.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="88" x="101" y="274.1074">-name : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="132" x="101" y="288.0762">-courseYear : Integer</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="108" x="101" y="302.0449">-specialty : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="94" x="101" y="316.0137">-faculty : String</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="96" x2="238" y1="322.8438" y2="322.8438"/><!--MD5=[50f890dac0319a4ea1662df214807bad]
+class Discipline--><rect fill="#F7F9FC" height="95.8438" id="Discipline" style="stroke: #2C5E9E; stroke-width: 1.5;" width="139" x="533.5" y="235"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="139" x="533.5" y="235"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="59" x="573.5" y="251.1387">Discipline</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="534.5" x2="671.5" y1="258.9688" y2="258.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="88" x="539.5" y="274.1074">-name : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="84" x="539.5" y="288.0762">-code : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="104" x="539.5" y="302.0449">-credits : Integer</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="127" x="539.5" y="316.0137">-department : String</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="534.5" x2="671.5" y1="322.8438" y2="322.8438"/><!--MD5=[d6181cb537bdc20c0a3007a98a56832d]
+class Student--><rect fill="#F7F9FC" height="151.7188" id="Student" style="stroke: #2C5E9E; stroke-width: 1.5;" width="269" x="719.5" y="406"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="269" x="719.5" y="406"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="50" x="829" y="422.1387">Student</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="720.5" x2="987.5" y1="429.9688" y2="429.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="112" x="725.5" y="445.1074">-lastName : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="113" x="725.5" y="459.0762">-firstName : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="130" x="725.5" y="473.0449">-middleName : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="174" x="725.5" y="487.0137">-recordBookNumber : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="156" x="725.5" y="500.9824">-enrollmentYear : Integer</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="147" x="725.5" y="514.9512">-status : StudentStatus</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="141" x="725.5" y="528.9199">-group : StudentGroup</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="720.5" x2="987.5" y1="535.75" y2="535.75"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="257" x="725.5" y="550.8887">+getFullName() : String {instanceName}</text><!--MD5=[64e7a81d370390ac66d73872e4f36773]
+class Grade--><rect fill="#F7F9FC" height="137.75" id="Grade" style="stroke: #2C5E9E; stroke-width: 1.5;" width="175" x="511.5" y="647"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="175" x="511.5" y="647"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="38" x="580" y="663.1387">Grade</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="512.5" x2="685.5" y1="670.9688" y2="670.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="115" x="517.5" y="686.1074">-student : Student</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="133" x="517.5" y="700.0762">-discipline : Discipline</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="120" x="517.5" y="714.0449">-semester : Integer</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="163" x="517.5" y="728.0137">-controlType : ControlType</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="94" x="517.5" y="741.9824">-value : Integer</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="145" x="517.5" y="755.9512">-gradeDate : LocalDate</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="102" x="517.5" y="769.9199">-teacher : String</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="512.5" x2="685.5" y1="776.75" y2="776.75"/><!--MD5=[e6e25dc186ee19ef0df78ccfeb51930d]
+class CourseWork--><rect fill="#F7F9FC" height="165.6875" id="CourseWork" style="stroke: #2C5E9E; stroke-width: 1.5;" width="184" x="948" y="633"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="184" x="948" y="633"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="75" x="1002.5" y="649.1387">CourseWork</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="949" x2="1131" y1="656.9688" y2="656.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="115" x="954" y="672.1074">-student : Student</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="133" x="954" y="686.0762">-discipline : Discipline</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="120" x="954" y="700.0449">-semester : Integer</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="84" x="954" y="714.0137">-topic : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="118" x="954" y="727.9824">-supervisor : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="141" x="954" y="741.9512">-issueDate : LocalDate</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="132" x="954" y="755.9199">-dueDate : LocalDate</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="172" x="954" y="769.8887">-status : CourseWorkStatus</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="98" x="954" y="783.8574">-grade : Integer</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="949" x2="1131" y1="790.6875" y2="790.6875"/><!--MD5=[4ec975f1641a34b3290014bf4027a644]
+class Exam--><rect fill="#F7F9FC" height="137.75" id="Exam" style="stroke: #2C5E9E; stroke-width: 1.5;" width="211" x="141.5" y="413"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="211" x="141.5" y="413"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="33" x="230.5" y="429.1387">Exam</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="142.5" x2="351.5" y1="436.9688" y2="436.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="133" x="147.5" y="452.1074">-discipline : Discipline</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="141" x="147.5" y="466.0762">-group : StudentGroup</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="199" x="147.5" y="480.0449">-examDateTime : LocalDateTime</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="85" x="147.5" y="494.0137">-room : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="110" x="147.5" y="507.9824">-examiner : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="163" x="147.5" y="521.9512">-controlType : ControlType</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="197" x="147.5" y="535.9199">-calendarEvent : CalendarEvent</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="142.5" x2="351.5" y1="542.75" y2="542.75"/><!--MD5=[98ff9e6c5d4a69705e97b5f7027a9a56]
+class Debt--><rect fill="#F7F9FC" height="137.75" id="Debt" style="stroke: #2C5E9E; stroke-width: 1.5;" width="177" x="1167.5" y="647"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="177" x="1167.5" y="647"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="30" x="1241" y="663.1387">Debt</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="1168.5" x2="1343.5" y1="670.9688" y2="670.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="115" x="1173.5" y="686.1074">-student : Student</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="133" x="1173.5" y="700.0762">-discipline : Discipline</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="120" x="1173.5" y="714.0449">-semester : Integer</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="98" x="1173.5" y="728.0137">-kind : DebtKind</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="165" x="1173.5" y="741.9824">-detectedDate : LocalDate</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="120" x="1173.5" y="755.9512">-resolved : Boolean</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="82" x="1173.5" y="769.9199">-note : String</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="1168.5" x2="1343.5" y1="776.75" y2="776.75"/><!--MD5=[46d3da454668c9651b5b64aea62c92af]
+class CalendarEvent--><rect fill="#F7F9FC" height="151.7188" id="CalendarEvent" style="stroke: #2C5E9E; stroke-width: 1.5;" width="212" x="6" y="640"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="212" x="6" y="640"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="91" x="66.5" y="656.1387">CalendarEvent</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="7" x2="217" y1="663.9688" y2="663.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="77" x="12" y="679.1074">-title : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="123" x="12" y="693.0762">-description : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="196" x="12" y="707.0449">-startDateTime : LocalDateTime</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="190" x="12" y="721.0137">-endDateTime : LocalDateTime</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="104" x="12" y="734.9824">-allDay : Boolean</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="200" x="12" y="748.9512">-eventType : CalendarEventType</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="141" x="12" y="762.9199">-group : StudentGroup</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="133" x="12" y="776.8887">-discipline : Discipline</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="7" x2="217" y1="783.7188" y2="783.7188"/><!--MD5=[3fd616f346a44cd59a91eb10b19e157c]
+class User--><rect fill="#F7F9FC" height="123.7813" id="User" style="stroke: #2C5E9E; stroke-width: 1.5;" width="128" x="1413" y="29"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="128" x="1413" y="29"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="29" x="1462.5" y="45.1387">User</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="1414" x2="1540" y1="52.9688" y2="52.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="116" x="1419" y="68.1074">-username : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="113" x="1419" y="82.0762">-password : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="113" x="1419" y="96.0449">-firstName : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="112" x="1419" y="110.0137">-lastName : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="86" x="1419" y="123.9824">-email : String</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="104" x="1419" y="137.9512">-active : Boolean</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="1414" x2="1540" y1="144.7813" y2="144.7813"/><!--MD5=[b1e77a01fd49720aa157b71c84891c79]
+class StudentStatus--><rect fill="#F7F9FC" height="95.8438" id="StudentStatus" style="stroke: #2C5E9E; stroke-width: 1.5;" width="118" x="777" y="668"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="118" x="777" y="668"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="91" x="790.5" y="684.1387">StudentStatus</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="778" x2="894" y1="691.9688" y2="691.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="42" x="783" y="707.1074">ACTIVE</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="106" x="783" y="721.0762">ACADEMIC_LEAVE</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="60" x="783" y="735.0449">EXPELLED</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="75" x="783" y="749.0137">GRADUATED</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="778" x2="894" y1="755.8438" y2="755.8438"/><!--MD5=[6826c6639b6016b489f14a6d9389de78]
+class ControlType--><rect fill="#F7F9FC" height="95.8438" id="ControlType" style="stroke: #2C5E9E; stroke-width: 1.5;" width="162" x="390" y="860"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="162" x="390" y="860"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="74" x="434" y="876.1387">ControlType</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="391" x2="551" y1="883.9688" y2="883.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="33" x="396" y="899.1074">EXAM</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="43" x="396" y="913.0762">CREDIT</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="150" x="396" y="927.0449">DIFFERENTIATED_CREDIT</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="85" x="396" y="941.0137">COURSEWORK</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="391" x2="551" y1="947.8438" y2="947.8438"/><!--MD5=[e7369cc0f0790e9b49e6d5df026705ad]
+class CourseWorkStatus--><rect fill="#F7F9FC" height="95.8438" id="CourseWorkStatus" style="stroke: #2C5E9E; stroke-width: 1.5;" width="122" x="979" y="860"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="122" x="979" y="860"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="116" x="982" y="876.1387">CourseWorkStatus</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="980" x2="1100" y1="883.9688" y2="883.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="62" x="985" y="899.1074">ASSIGNED</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="69" x="985" y="913.0762">SUBMITTED</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="67" x="985" y="927.0449">DEFENDED</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="41" x="985" y="941.0137">FAILED</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="980" x2="1100" y1="947.8438" y2="947.8438"/><!--MD5=[c8dce240c484a8b803652001d488c264]
+class DebtKind--><rect fill="#F7F9FC" height="81.875" id="DebtKind" style="stroke: #2C5E9E; stroke-width: 1.5;" width="97" x="1207.5" y="867"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="97" x="1207.5" y="867"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="56" x="1228" y="883.1387">DebtKind</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="1208.5" x2="1303.5" y1="890.9688" y2="890.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="33" x="1213.5" y="906.1074">EXAM</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="43" x="1213.5" y="920.0762">CREDIT</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="85" x="1213.5" y="934.0449">COURSEWORK</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="1208.5" x2="1303.5" y1="940.875" y2="940.875"/><!--MD5=[64dfea3e998362b559e79dac98cd5f8a]
+class CalendarEventType--><rect fill="#F7F9FC" height="81.875" id="CalendarEventType" style="stroke: #2C5E9E; stroke-width: 1.5;" width="163" x="30.5" y="867"/><rect fill="#2C5E9E" height="23.9688" style="stroke: #2C5E9E; stroke-width: 1.5;" width="163" x="30.5" y="867"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="120" x="52" y="883.1387">CalendarEventType</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="31.5" x2="192.5" y1="890.9688" y2="890.9688"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="33" x="36.5" y="906.1074">EXAM</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="151" x="36.5" y="920.0762">COURSEWORK_DEADLINE</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="41" x="36.5" y="934.0449">OTHER</text><line style="stroke: #2C5E9E; stroke-width: 1.5;" x1="31.5" x2="192.5" y1="940.875" y2="940.875"/><!--MD5=[d991447a1910f6cedacad0608a951a9d]
+reverse link BaseEntity to StudentGroup--><path d="M306.44,175.92 C292.66,185.22 278.97,194.7 266,204 C252.49,213.69 238.27,224.51 224.96,234.92 " fill="none" id="BaseEntity&lt;-StudentGroup" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="302.71,169.99,323.23,164.68,310.5,181.62,302.71,169.99" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[d0ad8e00b74c2a10876dd02555c475d4]
+reverse link BaseEntity to Discipline--><path d="M522.59,189.4 C536.36,205.26 550.05,221.03 562.13,234.94 " fill="none" id="BaseEntity&lt;-Discipline" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="517.24,193.92,509.41,174.23,527.81,184.74,517.24,193.92" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[d869e97db0461a076ff71cfc4fc13752]
+reverse link BaseEntity to Student--><path d="M570.74,144.74 C611.91,165.17 655.49,191.36 690,223 C746.34,274.65 791.19,349.82 819.64,405.72 " fill="none" id="BaseEntity&lt;-Student" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="567.65,151.02,552.66,136.05,573.72,138.41,567.65,151.02" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[0d2265afd29b9306088c93c6d7f281b4]
+reverse link BaseEntity to Grade--><path d="M406.98,193.73 C382.83,293.58 363.16,446.67 428,558 C448.89,593.87 480.66,626.29 511.16,652.23 " fill="none" id="BaseEntity&lt;-Grade" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="400.24,191.86,411.93,174.19,413.81,195.3,400.24,191.86" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[df24cb7ddee951db019175fbbd1c465e]
+reverse link BaseEntity to CourseWork--><path d="M572.64,97.47 C766.72,113.47 1119.4,174.7 1280,406 C1318.53,461.49 1313.79,499.5 1280,558 C1246.64,615.76 1205.72,596.34 1150,633 C1144.13,636.86 1138.15,640.92 1132.17,645.09 " fill="none" id="BaseEntity&lt;-CourseWork" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="572.05,104.45,552.65,95.94,573.12,90.49,572.05,104.45" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[3bb664322a296d6c97c73708e3863b74]
+reverse link BaseEntity to Exam--><path d="M345.29,190.71 C342.36,195.1 339.58,199.54 337,204 C298.8,270.11 274.35,354.6 260.72,412.79 " fill="none" id="BaseEntity&lt;-Exam" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="339.92,186.19,357.28,174.04,351.28,194.37,339.92,186.19" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[e562573fb69698fe25de5f2c9295e472]
+reverse link BaseEntity to Debt--><path d="M572.8,105.21 C754.66,124.9 1067.22,165.83 1166,223 C1258,276.25 1283.57,306.14 1320,406 C1349.24,486.16 1319.21,583.16 1291.21,646.83 " fill="none" id="BaseEntity&lt;-Debt" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="571.79,112.15,552.65,103.06,573.28,98.23,571.79,112.15" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[8d0bd672123ba8ec03dbba578d9b2ddb]
+reverse link BaseEntity to CalendarEvent--><path d="M303.67,104.8 C224.59,119.85 129.96,152.47 77,223 C-14.53,344.89 38.15,535.14 78.74,639.76 " fill="none" id="BaseEntity&lt;-CalendarEvent" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="none" points="302.5,97.9,323.41,101.34,304.92,111.69,302.5,97.9" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[78b7cc648392da4d2ef0090864245664]
+reverse link StudentGroup to Student--><path d="M252.26,298.24 C357.39,317.06 540.73,354.02 692,406 C700.94,409.07 710.05,412.48 719.16,416.09 " fill="none" id="StudentGroup&lt;-Student" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#FFFFFF" points="239.21,295.93,244.4188,300.9168,251.0254,298.0267,245.8166,293.0399,239.21,295.93" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="37" x="595" y="373.1387">group</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="8" x="247.0692" y="294.7898">1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="705.6219" y="410.3029">*</text><!--MD5=[73a4bbe8a4626e4e72b2aec588b8576d]
+link Student to Grade--><path d="M771.56,558 C740.13,586.6 704.51,619.01 673.82,646.93 " fill="none" id="Student-Grade" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="736" y="600.1387">student</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="8" x="755.5913" y="576.8018">1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="676.1242" y="636.4013">*</text><!--MD5=[1bd035128f3d937153d7a9ac4cd76d4c]
+link Discipline to Grade--><path d="M602.56,331.36 C601.85,407.78 600.45,558.64 599.63,646.69 " fill="none" id="Discipline-Grade" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="58" x="603" y="486.6387">discipline</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="8" x="593.9634" y="349.9461">1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="593.356" y="636.1336">*</text><!--MD5=[1b746a20da57d683b300af9f4df1d7d7]
+link Student to CourseWork--><path d="M869.23,558.07 C874.53,573.78 881.6,589.62 891,603 C906.17,624.58 926.78,643.77 947.83,659.9 " fill="none" id="Student-CourseWork" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="892" y="600.1387">student</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="8" x="862.2653" y="576.8782">1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="933.9487" y="652.9077">*</text><!--MD5=[33177d8fb0d0b6e3be40e2e9417e0f41]
+link Discipline to CourseWork--><path d="M672.7,284.08 C763.68,288.21 921.26,309.92 1006,406 C1059.99,467.22 1062.06,563.96 1054.7,632.88 " fill="none" id="Discipline-CourseWork" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="58" x="1059" y="486.6387">discipline</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="8" x="680.3003" y="281.7177">1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="1049.8517" y="622.2598">*</text><!--MD5=[32686a1b596bdf2437e6ce1c9ad0ef18]
+link StudentGroup to Exam--><path d="M186.16,331.19 C196.1,355.66 208.42,386 219.37,412.96 " fill="none" id="StudentGroup-Exam" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="37" x="204" y="373.1387">group</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="8" x="180.2919" y="350.0986">1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="209.637" y="401.9665">*</text><!--MD5=[4cb14c6f88409f9a151e5de764a8a724]
+link Discipline to Exam--><path d="M533.25,308.89 C497.87,322.54 454.73,340.79 418,361 C390.52,376.13 362.08,394.73 336.48,412.74 " fill="none" id="Discipline-Exam" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="58" x="419" y="373.1387">discipline</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="8" x="517.6445" y="309.0863">1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="340.4793" y="402.1894">*</text><!--MD5=[42a506a9c96bedf5b68ca3b858706694]
+reverse link Exam to CalendarEvent--><path d="M200.83,562.34 C186.27,587.36 170.24,614.91 155.85,639.65 " fill="none" id="Exam&lt;-CalendarEvent" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#FFFFFF" points="207.41,551.04,200.9362,554.2164,201.3783,561.414,207.8521,558.2375,207.41,551.04" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="90" x="185" y="600.1387">calendarEvent</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="24" x="178.0898" y="570.0316">0..1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="24" x="135.1345" y="629.3092">0..1</text><!--MD5=[b249719041db66ddf210525f79c6ebf4]
+link Student to Debt--><path d="M988.66,544.98 C1040,570.28 1098.32,601.07 1149,633 C1155.93,637.37 1162.97,642.07 1169.95,646.94 " fill="none" id="Student-Debt" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="49" x="1096" y="600.1387">student</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="8" x="996.6763" y="546.4201">1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="1153.6536" y="636.4125">*</text><!--MD5=[381eaa0f662df31a7198d35fee5e9b24]
+link Discipline to Debt--><path d="M672.88,291.74 C799.59,307.13 1060.29,345.4 1126,406 C1195.42,470.02 1229.06,577.01 1244.39,646.79 " fill="none" id="Discipline-Debt" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="58" x="1219" y="486.6387">discipline</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="8" x="680.4989" y="304.5083">1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="1236.7007" y="636.2452">*</text><!--MD5=[c2f88c942127ce9671f717a4a5a59596]
+link StudentGroup to CalendarEvent--><path d="M125.83,331 C109.77,352.37 93.26,378.9 85,406 C61.41,483.39 74.81,576.38 89.91,640 " fill="none" id="StudentGroup-CalendarEvent" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="37" x="86" y="486.6387">group</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="24" x="94.353" y="349.8818">0..1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="81.1658" y="629.1836">*</text><!--MD5=[264364d01d6ece22f0e77dcfad188ede]
+link Discipline to CalendarEvent--><path d="M585.54,331.27 C578.96,346.24 570.68,362.41 561,376 C552.5,387.94 381.63,549.08 370,558 C322.56,594.36 266.21,629.47 218.29,657.24 " fill="none" id="Discipline-CalendarEvent" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="58" x="532" y="486.6387">discipline</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="24" x="557.5813" y="349.844">0..1</text><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="6" x="225.9745" y="650.834">*</text><!--MD5=[b92db89e0f97bc740b0bbcfeab1f9f2d]
+link Student to StudentStatus--><path d="M848.18,558 C845.53,592.17 842.46,631.78 840.06,662.66 " fill="none" id="Student-&gt;StudentStatus" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="839.65,667.94,844.3569,659.2887,840.0499,662.956,836.3826,658.6489,839.65,667.94" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[16b1f0e1f5cc6a84a5077593ec2589e6]
+link Grade to ControlType--><path d="M553.15,785.06 C537.48,808.32 520.23,833.93 505.6,855.65 " fill="none" id="Grade-&gt;ControlType" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="502.71,859.94,511.0637,854.7232,505.5098,855.7974,504.4356,850.2435,502.71,859.94" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[2c1c54432dcef54e3e7928bf32367c88]
+link Exam to ControlType--><path d="M282.99,551.12 C327.79,635.93 403.32,778.9 443.67,855.26 " fill="none" id="Exam-&gt;ControlType" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="446.03,859.74,445.3819,849.9125,443.703,855.3145,438.301,853.6356,446.03,859.74" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[2f211bb3bf279a09a57a703d57bc0ca4]
+link CourseWork to CourseWorkStatus--><path d="M1040,799.23 C1040,818.05 1040,837.54 1040,854.69 " fill="none" id="CourseWork-&gt;CourseWorkStatus" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="1040,859.94,1044,850.94,1040,854.94,1036,850.94,1040,859.94" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[6d31e23ed355df7e0dfce2a2d3ace641]
+link Debt to DebtKind--><path d="M1256,785.06 C1256,810.5 1256,838.75 1256,861.65 " fill="none" id="Debt-&gt;DebtKind" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="1256,866.75,1260,857.75,1256,861.75,1252,857.75,1256,866.75" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[e19397308f0c8b0848e0b7fab9111218]
+link CalendarEvent to CalendarEventType--><path d="M112,792.09 C112,815.62 112,840.84 112,861.65 " fill="none" id="CalendarEvent-&gt;CalendarEventType" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="112,866.84,116,857.84,112,861.84,108,857.84,112,866.84" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[82252a3ae6c5da7a66704b7f9e6886a9]
+link User to io.jmix.security.authentication.JmixUserDetails--><path d="M1477,153.16 C1477,182.53 1477,216.86 1477,242.69 " fill="none" id="User-&gt;io.jmix.security.authentication.JmixUserDetails" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="none" points="1484,242.87,1477,262.87,1470,242.87,1484,242.87" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[0d27a32df03e4fa0a415da6bab5ed1ae]
+@startuml Domain_Classes
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam classBackgroundColor #F7F9FC
+skinparam classBorderColor #2C5E9E
+skinparam classHeaderBackgroundColor #2C5E9E
+skinparam classHeaderFontColor #FFFFFF
+skinparam classAttributeIconSize 0
+hide circle
+
+abstract class BaseEntity <<@MappedSuperclass>> {
+  - id : UUID {id}
+  - version : Integer {version}
+  - createdBy : String
+  - createdDate : OffsetDateTime
+  - lastModifiedBy : String
+  - lastModifiedDate : OffsetDateTime
+  - deletedBy : String
+  - deletedDate : OffsetDateTime
+}
+
+class StudentGroup {
+  - name : String
+  - courseYear : Integer
+  - specialty : String
+  - faculty : String
+}
+
+class Discipline {
+  - name : String
+  - code : String
+  - credits : Integer
+  - department : String
+}
+
+class Student {
+  - lastName : String
+  - firstName : String
+  - middleName : String
+  - recordBookNumber : String
+  - enrollmentYear : Integer
+  - status : StudentStatus
+  - group : StudentGroup
+  + getFullName() : String {instanceName}
+}
+
+class Grade {
+  - student : Student
+  - discipline : Discipline
+  - semester : Integer
+  - controlType : ControlType
+  - value : Integer
+  - gradeDate : LocalDate
+  - teacher : String
+}
+
+class CourseWork {
+  - student : Student
+  - discipline : Discipline
+  - semester : Integer
+  - topic : String
+  - supervisor : String
+  - issueDate : LocalDate
+  - dueDate : LocalDate
+  - status : CourseWorkStatus
+  - grade : Integer
+}
+
+class Exam {
+  - discipline : Discipline
+  - group : StudentGroup
+  - examDateTime : LocalDateTime
+  - room : String
+  - examiner : String
+  - controlType : ControlType
+  - calendarEvent : CalendarEvent
+}
+
+class Debt {
+  - student : Student
+  - discipline : Discipline
+  - semester : Integer
+  - kind : DebtKind
+  - detectedDate : LocalDate
+  - resolved : Boolean
+  - note : String
+}
+
+class CalendarEvent {
+  - title : String
+  - description : String
+  - startDateTime : LocalDateTime
+  - endDateTime : LocalDateTime
+  - allDay : Boolean
+  - eventType : CalendarEventType
+  - group : StudentGroup
+  - discipline : Discipline
+}
+
+class User {
+  - username : String
+  - password : String
+  - firstName : String
+  - lastName : String
+  - email : String
+  - active : Boolean
+}
+
+enum StudentStatus {
+  ACTIVE
+  ACADEMIC_LEAVE
+  EXPELLED
+  GRADUATED
+}
+enum ControlType {
+  EXAM
+  CREDIT
+  DIFFERENTIATED_CREDIT
+  COURSEWORK
+}
+enum CourseWorkStatus {
+  ASSIGNED
+  SUBMITTED
+  DEFENDED
+  FAILED
+}
+enum DebtKind {
+  EXAM
+  CREDIT
+  COURSEWORK
+}
+enum CalendarEventType {
+  EXAM
+  COURSEWORK_DEADLINE
+  OTHER
+}
+
+BaseEntity <|- - StudentGroup
+BaseEntity <|- - Discipline
+BaseEntity <|- - Student
+BaseEntity <|- - Grade
+BaseEntity <|- - CourseWork
+BaseEntity <|- - Exam
+BaseEntity <|- - Debt
+BaseEntity <|- - CalendarEvent
+
+StudentGroup "1" o- - "*" Student : group
+Student "1" - - "*" Grade : student
+Discipline "1" - - "*" Grade : discipline
+Student "1" - - "*" CourseWork : student
+Discipline "1" - - "*" CourseWork : discipline
+StudentGroup "1" - - "*" Exam : group
+Discipline "1" - - "*" Exam : discipline
+Exam "0..1" o- - "0..1" CalendarEvent : calendarEvent
+Student "1" - - "*" Debt : student
+Discipline "1" - - "*" Debt : discipline
+StudentGroup "0..1" - - "*" CalendarEvent : group
+Discipline "0..1" - - "*" CalendarEvent : discipline
+
+Student ..> StudentStatus
+Grade ..> ControlType
+Exam ..> ControlType
+CourseWork ..> CourseWorkStatus
+Debt ..> DebtKind
+CalendarEvent ..> CalendarEventType
+User ..|> io.jmix.security.authentication.JmixUserDetails
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 13:22:07 MSK 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.12.1+1-LTS
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

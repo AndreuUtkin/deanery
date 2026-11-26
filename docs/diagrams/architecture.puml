@@ -1,0 +1,66 @@
+@startuml Architecture
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam componentBackgroundColor #F7F9FC
+skinparam componentBorderColor #2C5E9E
+skinparam componentStyle uml2
+
+package "Клиент" {
+  [Браузер<br/>(Vaadin Flow SPA)] as browser
+}
+
+package "Слой представления (Flow UI)" {
+  [LoginView] as login
+  [MainView<br/>(меню, drawer)] as main
+  [Списки и карточки<br/>CRUD-вью] as crud
+  [VedomostView<br/>(ведомость)] as ved
+  [CalendarView<br/>(календарь)] as cal
+  [DebtListView<br/>(+кнопка PDF)] as debtv
+}
+
+package "Слой бизнес-логики (@Service)" {
+  [StudentGpaService] as gpa
+  [ExamService] as exam
+  [CourseWorkService] as cw
+  [DebtService] as debtsvc
+  [CalendarService] as calsvc
+  [DebtReportService] as pdf
+}
+
+package "Слой доступа к данным (Jmix DataManager)" {
+  database "PostgreSQL 16<br/>БД deanery" as db
+  [Liquibase<br/>(миграции схемы)] as lb
+}
+
+package "Безопасность" {
+  [Spring Security + Jmix<br/>DatabaseUserRepository] as sec
+}
+
+browser --> login
+browser --> main
+main --> crud
+main --> ved
+main --> cal
+main --> debtv
+
+crud --> gpa
+ved --> gpa
+debtv --> pdf
+pdf --> debtsvc
+exam --> calsvc
+cw --> calsvc
+
+gpa --> db
+exam --> db
+cw --> db
+debtsvc --> db
+calsvc --> db
+lb --> db
+sec --> db
+
+note bottom of db
+  Доступ к данным — только через DataManager (Jmix).
+  Схема создаётся Liquibase при старте.
+end note
+@enduml
