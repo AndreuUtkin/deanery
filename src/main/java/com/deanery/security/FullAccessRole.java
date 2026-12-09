@@ -9,7 +9,7 @@ import io.jmix.security.role.annotation.SpecificPolicy;
 import io.jmix.securityflowui.role.annotation.MenuPolicy;
 import io.jmix.securityflowui.role.annotation.ViewPolicy;
 
-@ResourceRole(name = "Full Access", code = FullAccessRole.CODE)
+@ResourceRole(name = "Administrator", code = FullAccessRole.CODE)
 public interface FullAccessRole {
 
     String CODE = "system-full-access";

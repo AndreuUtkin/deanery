@@ -43,6 +43,13 @@ public class Student extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     private StudentGroup group;
 
+    /**
+     * Аккаунт студента в системе (связь «кто этот человек»).
+     */
+    @JoinColumn(name = "USER_ID")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User user;
+
     public String getLastName() {
         return lastName;
     }
@@ -97,6 +104,14 @@ public class Student extends BaseEntity {
 
     public void setGroup(StudentGroup group) {
         this.group = group;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
     @InstanceName

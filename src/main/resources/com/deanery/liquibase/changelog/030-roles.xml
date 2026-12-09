@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <!--
+      Упрощение ролей доступа:
+        * Administrator (system-full-access) — всё (UI + API)
+        * Student (student)                   — UI: просмотр ведомости и оценок
+      ui-minimal выдаётся всем пользователям (базовый вход в UI).
+      Идемпотентно: если запись уже есть — changeset помечается как выполненный.
+    -->
+
+    <!-- Демонстрационный пользователь student (если отсутствует) -->
+    <changeSet id="030-1" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from user_ where username = 'student'</sqlCheck>
+        </preConditions>
+        <insert tableName="USER_">
+            <column name="ID" value="55e664eb-dd17-483b-a532-6dfd1c483e86"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="student"/>
+            <column name="PASSWORD" value="{noop}student"/>
+            <column name="FIRST_NAME" value="Иван"/>
+            <column name="LAST_NAME" value="Пупкин"/>
+            <column name="ACTIVE" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+
+    <!-- ui-minimal для admin -->
+    <changeSet id="030-2" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'admin' and role_code = 'ui-minimal'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="b9761e4f-6882-438c-9759-d061f39ec57e"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="admin"/>
+            <column name="ROLE_CODE" value="ui-minimal"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <!-- ui-minimal для student -->
+    <changeSet id="030-3" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'student' and role_code = 'ui-minimal'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="491291c2-2bff-4801-a55f-ca5d6ecb42a8"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="student"/>
+            <column name="ROLE_CODE" value="ui-minimal"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <!-- роль Student для пользователя student -->
+    <changeSet id="030-4" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'student' and role_code = 'student'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="99cd8995-1dc1-4ffc-989f-cc98b9d75cb9"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="student"/>
+            <column name="ROLE_CODE" value="student"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

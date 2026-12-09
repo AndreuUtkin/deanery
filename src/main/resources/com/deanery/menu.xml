@@ -12,6 +12,7 @@
     <menu id="study" title="Учебный процесс" opened="true">
         <item view="StudentGroup.list" title="Группы"/>
         <item view="Discipline.list" title="Дисциплины"/>
+        <item view="TeachingAssignment.list" title="Назначения преподавателей"/>
         <item view="CourseWork.list" title="Курсовые работы"/>
         <item view="Exam.list" title="Экзамены"/>
     </menu>

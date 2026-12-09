@@ -46,8 +46,9 @@ fi
 # ---------- 2. JDK ----------
 if [ -z "${JAVA_HOME:-}" ] || [ ! -x "${JAVA_HOME:-}/bin/javac" ]; then
   for d in \
-    /home/user/.vscode/extensions/sonarsource.sonarlint-vscode-6.3.0-linux-x64/jre/21.0.12.1-linux-x86_64.tar \
-    /home/user/.vscode/extensions/sonarsource.sonarlint-vscode-6.2.0-linux-x64/jre/21.0.12.1-linux-x86_64.tar \
+    /home/user/.jdks/jdk-21 \
+    /home/user/.vscode/extensions/sonarsource.sonarlint-vscode-*/jre/21.*-linux-x86_64.tar \
+    /home/user/.vscode/extensions/redhat.java-*/jre/25.*-linux-x86_64 \
     /usr/lib/jvm/java-21-openjdk-amd64 \
     /usr/lib/jvm/java-1.21.0-openjdk-amd64 ; do
     if [ -x "$d/bin/javac" ]; then

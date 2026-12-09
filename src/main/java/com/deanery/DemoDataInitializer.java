@@ -9,6 +9,8 @@ import com.deanery.entity.Grade;
 import com.deanery.entity.Student;
 import com.deanery.entity.StudentGroup;
 import com.deanery.entity.StudentStatus;
+import com.deanery.entity.TeachingAssignment;
+import com.deanery.entity.User;
 import com.deanery.service.CourseWorkService;
 import com.deanery.service.DebtService;
 import com.deanery.service.ExamService;
@@ -52,7 +54,10 @@ public class DemoDataInitializer {
 
     @EventListener
     public void onApplicationStarted(ApplicationStartedEvent event) {
-        systemAuthenticator.runWithSystem(this::initData);
+        systemAuthenticator.runWithSystem(() -> {
+            initData();
+            initAccounts();
+        });
     }
 
     private void initData() {
@@ -192,5 +197,96 @@ public class DemoDataInitializer {
         exam.setExaminer(examiner);
         exam.setControlType(controlType);
         examService.scheduleExam(exam);
+    }
+
+    // ---------------------------------------------------------------- аккаунты
+
+    /**
+     * Тестовые аккаунты студентов (связаны с записями Student) и преподаватель
+     * с назначениями. Идемпотентно: если преподаватель уже создан — выход.
+     */
+    private void initAccounts() {
+        if (findUser("teacher") != null) {
+            return;
+        }
+        log.info("Инициализация тестовых аккаунтов и назначений преподавателей...");
+
+        User teacher = findOrCreateUser("teacher", "teacher", "Алексей", "Соколов");
+
+        linkStudent("21-0001", findOrCreateUser("student", "student", "Иван", "Иванов"));
+        linkStudent("21-0002", findOrCreateUser("petrov", "student", "Пётр", "Петров"));
+        linkStudent("21-0003", findOrCreateUser("sidorova", "student", "Анна", "Сидорова"));
+        linkStudent("21-0004", findOrCreateUser("kuznetsov", "student", "Дмитрий", "Кузнецов"));
+        linkStudent("22-0005", findOrCreateUser("smirnova", "student", "Ольга", "Смирнова"));
+        linkStudent("22-0006", findOrCreateUser("volkov", "student", "Сергей", "Волков"));
+
+        StudentGroup g1 = findGroup("ПИ-21-1");
+        StudentGroup g2 = findGroup("ПИ-22-2");
+        Discipline prog = findDiscipline("PROG201");
+        Discipline db = findDiscipline("DB301");
+
+        createAssignment(teacher, prog, g1, 1);
+        createAssignment(teacher, prog, g2, 1);
+        createAssignment(teacher, db, g1, 2);
+
+        log.info("Тестовые аккаунты и назначения созданы.");
+    }
+
+    private User findUser(String username) {
+        return dataManager.load(User.class)
+                .query("select u from User u where u.username = :u")
+                .parameter("u", username)
+                .optional().orElse(null);
+    }
+
+    private User findOrCreateUser(String username, String password, String firstName, String lastName) {
+        User existing = findUser(username);
+        if (existing != null) {
+            return existing;
+        }
+        User user = dataManager.create(User.class);
+        user.setUsername(username);
+        user.setPassword("{noop}" + password);
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        user.setActive(true);
+        return dataManager.save(user);
+    }
+
+    private void linkStudent(String recordBook, User user) {
+        Student student = dataManager.load(Student.class)
+                .query("select s from Student s where s.recordBookNumber = :rb")
+                .parameter("rb", recordBook)
+                .optional().orElse(null);
+        if (student != null && student.getUser() == null) {
+            student.setUser(user);
+            dataManager.save(student);
+        }
+    }
+
+    private StudentGroup findGroup(String name) {
+        return dataManager.load(StudentGroup.class)
+                .query("select g from StudentGroup g where g.name = :n")
+                .parameter("n", name)
+                .optional().orElse(null);
+    }
+
+    private Discipline findDiscipline(String code) {
+        return dataManager.load(Discipline.class)
+                .query("select d from Discipline d where d.code = :c")
+                .parameter("c", code)
+                .optional().orElse(null);
+    }
+
+    private void createAssignment(User teacher, Discipline discipline, StudentGroup group, int semester) {
+        if (discipline == null || group == null) {
+            return;
+        }
+        TeachingAssignment ta = dataManager.create(TeachingAssignment.class);
+        ta.setTeacher(teacher);
+        ta.setDiscipline(discipline);
+        ta.setGroup(group);
+        ta.setSemester(semester);
+        dataManager.save(ta);
     }
 }

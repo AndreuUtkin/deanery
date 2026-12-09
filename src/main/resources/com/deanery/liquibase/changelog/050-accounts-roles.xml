@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <!-- Роли тестовых аккаунтов: преподаватель и студенты (идемпотентно).
+         Row-level роли назначаются с типом row_level. -->
+
+    <changeSet id="050-1" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'teacher' and role_code = 'ui-minimal'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="d26222ce-7ee2-4034-99aa-ab6b26c6416f"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="teacher"/>
+            <column name="ROLE_CODE" value="ui-minimal"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-2" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'teacher' and role_code = 'teacher'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="6d0ecd9d-7e25-4d3d-afa2-fe642d90b97a"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="teacher"/>
+            <column name="ROLE_CODE" value="teacher"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-3" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'teacher' and role_code = 'teacher-rows'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="b754283e-1593-4262-a961-d4c9cbbf3f49"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="teacher"/>
+            <column name="ROLE_CODE" value="teacher-rows"/>
+            <column name="ROLE_TYPE" value="row_level"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-4" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'student' and role_code = 'student-rows'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="cbb757d3-3773-47b6-8709-b45865464d19"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="student"/>
+            <column name="ROLE_CODE" value="student-rows"/>
+            <column name="ROLE_TYPE" value="row_level"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-5" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'petrov' and role_code = 'ui-minimal'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="ba332d16-2e98-4f13-98b8-47bc2b4e45fe"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="petrov"/>
+            <column name="ROLE_CODE" value="ui-minimal"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-6" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'petrov' and role_code = 'student'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="7120bdee-e2bb-42e7-a264-b305ef771229"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="petrov"/>
+            <column name="ROLE_CODE" value="student"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-7" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'petrov' and role_code = 'student-rows'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="4c177a4e-8d14-4fb9-9dbf-57fbd0381d36"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="petrov"/>
+            <column name="ROLE_CODE" value="student-rows"/>
+            <column name="ROLE_TYPE" value="row_level"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-8" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'sidorova' and role_code = 'ui-minimal'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="64ec2a07-d8f0-46df-ad7a-0397f74f0033"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="sidorova"/>
+            <column name="ROLE_CODE" value="ui-minimal"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-9" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'sidorova' and role_code = 'student'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="f526fc1a-607b-45f0-8d8c-4e163989037a"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="sidorova"/>
+            <column name="ROLE_CODE" value="student"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-10" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'sidorova' and role_code = 'student-rows'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="10c83cd4-9770-4267-8d4d-5e9ab839e6ea"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="sidorova"/>
+            <column name="ROLE_CODE" value="student-rows"/>
+            <column name="ROLE_TYPE" value="row_level"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-11" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'kuznetsov' and role_code = 'ui-minimal'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="677850a1-0927-4b77-858b-6f1df748f84a"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="kuznetsov"/>
+            <column name="ROLE_CODE" value="ui-minimal"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-12" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'kuznetsov' and role_code = 'student'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="99d10378-39a9-44bc-8875-f2f7319451f0"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="kuznetsov"/>
+            <column name="ROLE_CODE" value="student"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-13" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'kuznetsov' and role_code = 'student-rows'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="56702231-df5c-4b89-adfd-211bf5e8cdd4"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="kuznetsov"/>
+            <column name="ROLE_CODE" value="student-rows"/>
+            <column name="ROLE_TYPE" value="row_level"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-14" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'smirnova' and role_code = 'ui-minimal'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="7528c6c2-95c2-400e-b125-62840f3d331e"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="smirnova"/>
+            <column name="ROLE_CODE" value="ui-minimal"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-15" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'smirnova' and role_code = 'student'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="3a4bee43-adef-4372-935b-b48331ad30aa"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="smirnova"/>
+            <column name="ROLE_CODE" value="student"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-16" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'smirnova' and role_code = 'student-rows'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="104d8645-7694-42d5-b475-a9d386d28d26"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="smirnova"/>
+            <column name="ROLE_CODE" value="student-rows"/>
+            <column name="ROLE_TYPE" value="row_level"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-17" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'volkov' and role_code = 'ui-minimal'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="b1185eb0-fdaf-4e6b-a968-18493c694bbf"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="volkov"/>
+            <column name="ROLE_CODE" value="ui-minimal"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-18" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'volkov' and role_code = 'student'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="27901bc0-4d5d-4931-8384-ea82e6240742"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="volkov"/>
+            <column name="ROLE_CODE" value="student"/>
+            <column name="ROLE_TYPE" value="resource"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="050-19" author="deanery">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from sec_role_assignment where username = 'volkov' and role_code = 'student-rows'</sqlCheck>
+        </preConditions>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="e59f7847-a833-4d3b-a399-1d9db0390ee4"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="volkov"/>
+            <column name="ROLE_CODE" value="student-rows"/>
+            <column name="ROLE_TYPE" value="row_level"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

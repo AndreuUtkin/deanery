@@ -16,6 +16,7 @@ package.json
 
 # ---- IDE / OS ----
 .idea/
+bin/
 *.iml
 *.ipr
 *.iws

@@ -146,7 +146,7 @@ note("Доступ к базе данных осуществляется иск�
 # ============================================================ 2
 h1("2 Модель данных")
 h2("2.1 Диаграмма «сущность — связь» (ERD)")
-p("Модель данных включает девять предметных таблиц. Все сущности наследуют аудитные поля "
+p("Модель данных включает десять предметных таблиц. Все сущности наследуют аудитные поля "
   "от базового класса BaseEntity.")
 img(f"{DIAG}/ERD_Деканат.png", "ERD предметной области (нотация «вороньи лапки»)")
 h2("2.2 Сущности и связи")
@@ -154,20 +154,22 @@ table(
     ["Сущность", "Таблица", "Назначение", "Ключевые поля"],
     [
         ["StudentGroup", "STUDENT_GROUP", "Учебная группа", "name, courseYear, specialty, faculty"],
-        ["Student", "STUDENT", "Студент", "lastName, firstName, status, group"],
+        ["Student", "STUDENT", "Студент", "lastName, firstName, status, group, user"],
         ["Discipline", "DISCIPLINE", "Дисциплина", "name, code, credits, department"],
         ["Grade", "GRADE", "Оценка (ведомость)", "student, discipline, semester, controlType, value"],
         ["CourseWork", "COURSE_WORK", "Курсовой проект", "student, discipline, topic, dueDate, status"],
         ["Exam", "EXAM", "Экзамен", "discipline, group, examDateTime, room, examiner"],
         ["Debt", "DEBT", "Задолженность", "student, discipline, kind, resolved, note"],
         ["CalendarEvent", "CALENDAR_EVENT", "Событие календаря", "title, startDateTime, eventType, group"],
+        ["TeachingAssignment", "TEACHING_ASSIGNMENT", "Назначение преподавателя", "teacher, discipline, group, semester"],
         ["User", "USER_", "Пользователь", "username, password, active"],
     ],
     caption="Предметные сущности",
 )
 p("Основные связи: группа 1—* студенты; студент 1—* оценки; дисциплина 1—* оценки; "
   "студент 1—* курсовые; группа 1—* экзамены; экзамен 0..1—0..1 событие календаря; "
-  "студент 1—* задолженности.")
+  "студент 1—* задолженности. Аккаунт User связан со студентом (0..1—1); преподаватель (User) "
+  "через TeachingAssignment закреплён за дисциплиной и группой (1—*).")
 h2("2.3 Базовый класс и аудитные поля")
 p("Класс BaseEntity — это @MappedSuperclass, от которого наследуются все сущности. "
   "Он добавляет UUID-идентификатор, версию (оптимистичные блокировки) и поля аудита/мягкого удаления.")
@@ -367,13 +369,29 @@ img(f"{SHOTS}/06-courseworks.png", "Курсовые работы")
 # ============================================================ 6
 h1("6 Разграничение доступа")
 p("Аутентификация построена на Spring Security и Jmix. Пользователи хранятся в таблице USER_ "
-  "(сущность User реализует JmixUserDetails), роли объявляются интерфейсами.")
+  "(сущность User реализует JmixUserDetails), роли объявляются интерфейсами-аннотациями. "
+  "Используются ресурсные роли (что разрешено) и row-level роли (фильтрация строк данных).")
+table(
+    ["Роль", "Тип", "Scope", "Назначение"],
+    [
+        ["Administrator (system-full-access)", "ResourceRole", "UI, API", "Полный доступ ко всем сущностям, экранам, меню"],
+        ["Teacher (teacher)", "ResourceRole", "UI", "Преподаватель: ставит оценки и назначает экзамены; видит ведомость, оценки, экзамены, календарь, студентов и дисциплины"],
+        ["Student (student)", "ResourceRole", "UI", "Студент: просмотр своих оценок и календаря (только чтение)"],
+        ["UI: minimal access (ui-minimal)", "ResourceRole", "UI", "Базовые права: вход и главное окно"],
+        ["Teacher (own subjects) (teacher-rows)", "RowLevelRole", "—", "Преподаватель видит только свои дисциплины, группы и их студентов (по TeachingAssignment)"],
+        ["Student (own data) (student-rows)", "RowLevelRole", "—", "Студент видит только свою запись и свои оценки"],
+    ],
+    caption="Роли доступа",
+)
+p("Row-level роли ограничивают выборку строк на уровне DataManager с использованием параметра "
+  ":current_user_username. Например, студент видит оценки по условию "
+  "{E}.student.user.username = :current_user_username, а преподаватель — по условию "
+  "{E}.discipline.id in (select ta.discipline.id from TeachingAssignment ta where "
+  "ta.teacher.username = :current_user_username).")
 ul([
-    "DatabaseUserRepository — загрузка пользователей из БД, назначение ролей;",
-    "FullAccessRole — полный доступ (код system-full-access);",
-    "UiMinimalRole — минимальные права на вход и главное окно;",
-    "UserManagementRole — управление пользователями;",
-    "учётная запись по умолчанию: admin / admin (пароль в формате {noop}).",
+    "DatabaseUserRepository — загрузка пользователей из БД, назначение ролей системному пользователю;",
+    "учётные записи для тестирования: admin/admin, teacher/teacher, student/student и др. "
+    "(пароли в формате {noop}, только для учебного проекта).",
 ])
 
 # ============================================================ 7
@@ -386,7 +404,7 @@ table(
         ["DeaneryApplication", "@SpringBootApplication", "Точка входа приложения, конфигурация UI и источника данных",
          "@Theme(\"jmix-lumo\"), @Push, @PWA, бины DataSourceProperties и DataSource (префикс main.datasource)"],
         ["DemoDataInitializer", "@Component", "Наполнение базы демонстрационными данными при первом запуске",
-         "onApplicationStarted(), initData(); создаёт данные через сервисы (календарь, задолженности)"],
+         "onApplicationStarted(), initData(), initAccounts(); создаёт данные и тестовые аккаунты через сервисы (календарь, задолженности)"],
     ],
     caption="Классы точки входа и инициализации",
 )
@@ -397,13 +415,14 @@ table(
         ["BaseEntity", "abstract @MappedSuperclass", "Базовые поля всех сущностей",
          "id (UUID), version, createdBy/Date, lastModifiedBy/Date, deletedBy/Date"],
         ["StudentGroup", "entity", "Учебная группа", "name, courseYear, specialty, faculty"],
-        ["Student", "entity", "Студент", "lastName, firstName, middleName, recordBookNumber, enrollmentYear, status, group; getFullName() (@InstanceName)"],
+        ["Student", "entity", "Студент", "lastName, firstName, middleName, recordBookNumber, enrollmentYear, status, group, user; getFullName() (@InstanceName)"],
         ["Discipline", "entity", "Дисциплина", "name, code, credits, department"],
         ["Grade", "entity", "Оценка (запись ведомости)", "student, discipline, semester, controlType, value, gradeDate, teacher"],
         ["CourseWork", "entity", "Курсовой проект", "student, discipline, semester, topic, supervisor, issueDate, dueDate, status, grade"],
         ["Exam", "entity", "Экзамен", "discipline, group, examDateTime, room, examiner, controlType, calendarEvent"],
         ["Debt", "entity", "Академическая задолженность", "student, discipline, semester, kind, detectedDate, resolved, note"],
         ["CalendarEvent", "entity", "Событие календаря", "title, description, startDateTime, endDateTime, allDay, eventType, group, discipline"],
+        ["TeachingAssignment", "entity", "Назначение преподавателя", "teacher (User), discipline, group, semester; getInstanceName()"],
         ["User", "entity", "Пользователь системы", "реализует JmixUserDetails, HasTimeZone; username, password, firstName, lastName, email, active, timeZoneId"],
         ["StudentStatus", "enum (EnumClass)", "Статус студента", "ACTIVE, ACADEMIC_LEAVE, EXPELLED, GRADUATED"],
         ["ControlType", "enum (EnumClass)", "Вид аттестации", "EXAM, CREDIT, DIFFERENTIATED_CREDIT, COURSEWORK"],
@@ -437,9 +456,12 @@ table(
     ["Класс", "Тип", "Назначение"],
     [
         ["DatabaseUserRepository", "@Component", "Загрузка пользователей из БД, назначение ролей (AbstractDatabaseUserRepository<User>)"],
-        ["FullAccessRole", "@ResourceRole", "Полный доступ ко всем сущностям, экранам и меню (system-full-access)"],
+        ["FullAccessRole", "@ResourceRole", "Роль Administrator: полный доступ ко всем сущностям, экранам и меню (system-full-access)"],
+        ["TeacherRole", "@ResourceRole", "Роль Teacher: выставление оценок и назначение экзаменов (scope UI)"],
+        ["StudentRole", "@ResourceRole", "Роль Student: просмотр своих оценок и календаря (scope UI)"],
         ["UiMinimalRole", "@ResourceRole", "Минимальные права: вход и главное окно"],
-        ["UserManagementRole", "@ResourceRole", "Права на управление пользователями (scope API)"],
+        ["TeacherRowLevelRole", "@RowLevelRole", "Ограничение строк: только свои дисциплины/группы/студенты (teacher-rows)"],
+        ["StudentRowLevelRole", "@RowLevelRole", "Ограничение строк: только своя запись и свои оценки (student-rows)"],
     ],
     caption="Классы безопасности",
 )
@@ -453,6 +475,7 @@ table(
         ["StudentListView / StudentDetailView", "Student.list / students", "Список (со средним баллом) и карточка студента"],
         ["StudentGroupListView / StudentGroupDetailView", "StudentGroup.list / groups", "Справочник групп"],
         ["DisciplineListView / DisciplineDetailView", "Discipline.list / disciplines", "Справочник дисциплин"],
+        ["TeachingAssignmentListView / TeachingAssignmentDetailView", "TeachingAssignment.list / assignments", "Назначения преподавателей (преподаватель ↔ дисциплина ↔ группа)"],
         ["GradeListView / GradeDetailView", "Grade.list / grades", "Учёт оценок"],
         ["CourseWorkListView / CourseWorkDetailView", "CourseWork.list / courseworks", "Курсовые работы"],
         ["ExamListView / ExamDetailView", "Exam.list / exams", "Экзамены (создание события календаря)"],
@@ -505,6 +528,7 @@ db_table("STUDENT", "Студенты.", [
     ("ENROLLMENT_YEAR", "int", "—", "Год поступления"),
     ("STATUS", "varchar(50)", "—", "Статус (StudentStatus: ACTIVE и др.)"),
     ("GROUP_ID", "uuid", "FK -> STUDENT_GROUP", "Ссылка на учебную группу"),
+    ("USER_ID", "uuid", "FK -> USER_", "Аккаунт студента (может быть пусто)"),
     ("VERSION, аудит", "—", "NOT NULL / —", "Служебные и аудитные столбцы"),
 ])
 db_table("DISCIPLINE", "Дисциплины учебного плана.", [
@@ -573,6 +597,14 @@ db_table("CALENDAR_EVENT", "События календаря (экзамены,
     ("DISCIPLINE_ID", "uuid", "FK -> DISCIPLINE", "Связанная дисциплина (может быть пусто)"),
     ("VERSION, аудит", "—", "NOT NULL / —", "Служебные и аудитные столбцы"),
 ])
+db_table("TEACHING_ASSIGNMENT", "Назначения преподавателей (кто ведёт какую дисциплину у какой группы).", [
+    ("ID", "uuid", "PK", "Идентификатор"),
+    ("TEACHER_ID", "uuid", "FK -> USER_, NOT NULL", "Преподаватель (аккаунт)"),
+    ("DISCIPLINE_ID", "uuid", "FK -> DISCIPLINE, NOT NULL", "Дисциплина"),
+    ("GROUP_ID", "uuid", "FK -> STUDENT_GROUP, NOT NULL", "Учебная группа"),
+    ("SEMESTER", "int", "—", "Семестр"),
+    ("VERSION, аудит", "—", "NOT NULL / —", "Служебные и аудитные столбцы"),
+])
 h3("8.x Служебные таблицы Jmix")
 p("Помимо предметных таблиц, платформа создаёт служебные таблицы безопасности и пользовательских "
   "настроек интерфейса: SEC_RESOURCE_ROLE, SEC_ROW_LEVEL_ROLE, SEC_RESOURCE_POLICY, "
@@ -615,13 +647,31 @@ table(
     ],
     caption="Состав демонстрационных данных",
 )
+p("Дополнительно метод initAccounts() создаёт тестовые аккаунты (привязка аккаунта к записи "
+  "студента через Student.user, преподавателя и его назначения) — для ручной проверки "
+  "разграничения доступа.")
+table(
+    ["Роль", "Логин", "Пароль", "Кто / что видит"],
+    [
+        ["Administrator", "admin", "admin", "Полный доступ"],
+        ["Teacher", "teacher", "teacher", "Соколов А.А.; свои дисциплины (Программирование, Базы данных), свои группы и их студенты"],
+        ["Student", "student", "student", "Иванов Иван (ПИ-21-1); только свои оценки + календарь"],
+        ["Student", "petrov", "student", "Петров Пётр (ПИ-21-1)"],
+        ["Student", "sidorova", "student", "Сидорова Анна (ПИ-21-1)"],
+        ["Student", "kuznetsov", "student", "Кузнецов Дмитрий (ПИ-21-1)"],
+        ["Student", "smirnova", "student", "Смирнова Ольга (ПИ-22-2)"],
+        ["Student", "volkov", "student", "Волков Сергей (ПИ-22-2)"],
+    ],
+    caption="Тестовые учётные записи",
+)
 
 # ============================================================ ЗАКЛЮЧЕНИЕ
 h1("ЗАКЛЮЧЕНИЕ")
 p("В ходе работы разработано веб-приложение «Деканат» на платформе Jmix 2.8.6. Реализованы: "
-  "модель данных из девяти сущностей, вычисляемый средний балл, ведомость на DataGrid, "
+  "модель данных из десяти сущностей, вычисляемый средний балл, ведомость на DataGrid, "
   "PDF-отчёт по задолженностям, автоматическое создание событий календаря при назначении "
-  "экзаменов и курсовых, а также разграничение доступа и миграции базы данных.")
+  "экзаменов и курсовых, разграничение доступа с ролями (администратор, преподаватель, студент) "
+  "и row-level фильтрацией данных, а также миграции базы данных.")
 p("Приложение собрано, запущено и проверено на демонстрационных данных. В ходе отладки выявлены "
   "и устранены типовые ошибки Jmix: отсутствие @JmixEntity на базовом классе и необходимость "
   "явной привязки данных (metaClass / dataContainer) для компонентов DataGrid и EntityPicker.")
@@ -651,7 +701,7 @@ code("""deanery/
    ├─ java/com/deanery/
    │  ├─ DeaneryApplication.java         # точка входа
    │  ├─ DemoDataInitializer.java        # демо-данные
-   │  ├─ entity/                         # BaseEntity + 9 сущностей + 5 перечислений
+   │  ├─ entity/                         # BaseEntity + 10 сущностей + 5 перечислений
    │  ├─ service/                        # 6 сервисов
    │  ├─ security/                       # роли, DatabaseUserRepository
    │  └─ view/                           # экраны
@@ -711,6 +761,7 @@ table(
         ["StudentListView / StudentDetailView", "/students", "Студенты (средний балл, задолженность)"],
         ["StudentGroupListView / StudentGroupDetailView", "/groups", "Группы"],
         ["DisciplineListView / DisciplineDetailView", "/disciplines", "Дисциплины"],
+        ["TeachingAssignmentListView / TeachingAssignmentDetailView", "/assignments", "Назначения преподавателей"],
         ["GradeListView / GradeDetailView", "/grades", "Оценки"],
         ["CourseWorkListView / CourseWorkDetailView", "/courseworks", "Курсовые работы"],
         ["ExamListView / ExamDetailView", "/exams", "Экзамены"],

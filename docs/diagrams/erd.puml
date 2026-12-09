@@ -34,6 +34,7 @@ entity "STUDENT<br/>Студент" as st {
   * ID : uuid <<PK>>
   --
   * GROUP_ID : uuid <<FK>>
+  USER_ID : uuid <<FK>>
   LAST_NAME : varchar(100)
   FIRST_NAME : varchar(100)
   MIDDLE_NAME : varchar(100)
@@ -116,6 +117,15 @@ entity "USER_<br/>Пользователь" as usr {
   ACTIVE : boolean
 }
 
+entity "TEACHING_ASSIGNMENT<br/>Назначение преподавателя" as ta {
+  * ID : uuid <<PK>>
+  --
+  * TEACHER_ID : uuid <<FK>>
+  * DISCIPLINE_ID : uuid <<FK>>
+  * GROUP_ID : uuid <<FK>>
+  SEMESTER : int
+}
+
 ' ------------------- Связи -------------------
 sg    ||--o{ st    : "учится (GROUP_ID)"
 disc  ||--o{ gr    : "по дисциплине"
@@ -129,6 +139,10 @@ st    ||--o{ debt  : "имеет"
 disc  ||--o{ debt  : "по дисциплине"
 sg    ||--o{ ce    : "касается группы"
 disc  ||--o{ ce    : "касается дисциплины"
+usr   ||--o{ ta    : "ведёт"
+disc  ||--o{ ta    : "по дисциплине"
+sg    ||--o{ ta    : "у группы"
+usr   }o--o| st    : "аккаунт студента"
 
 note bottom of sg
   Во всех таблицах (кроме USER_ доп. поля) есть
