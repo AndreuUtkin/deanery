@@ -15,7 +15,7 @@ link emp to UC10--><path d="M98,307.03 C116.89,276.22 147.41,234.02 185,209.15 C
 link stu to UC6--><path d="M144.14,92.15 C174.43,92.15 210.59,92.15 242.94,92.15 " fill="none" id="stu-&gt;UC6" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="248.1,92.15,239.1,88.15,243.1,92.15,239.1,96.15,248.1,92.15" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[553f9b986593943f6e01085dcf166857]
 link UC4 to UC9--><path d="M389.67,533.85 C460.17,520.04 579.26,496.72 653.54,482.17 " fill="none" id="UC4-&gt;UC9" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="658.81,481.13,649.2101,478.9296,653.9027,482.0886,650.7438,486.7812,658.81,481.13" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="110" x="484" y="491.2887">include: событие</text><!--MD5=[987d054697df763fb7c1b557c5f7d855]
 link UC5 to UC9--><path d="M433.18,469.15 C495.74,469.15 575.13,469.15 634.53,469.15 " fill="none" id="UC5-&gt;UC9" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="639.85,469.15,630.85,465.15,634.85,469.15,630.85,473.15,639.85,469.15" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="110" x="484" y="466.2887">include: дедлайн</text><!--MD5=[504a2df40e7b84c805451b7a1e35c121]
-link UC7 to UC8--><path d="M416.19,615.2 C476.13,613.8 556.93,611.93 620.13,610.46 " fill="none" id="UC7-&gt;UC8" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="625.42,610.34,616.3309,606.5467,620.4213,610.4543,616.5138,614.5446,625.42,610.34" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="43" x="517.5" y="608.2887">extend</text><!--MD5=[e1b2f57786f41dd7e5f36ef686b8a695]
+link UC7 to UC8--><path d="M416.19,615.2 C476.13,613.8 556.93,611.93 620.13,610.46 " fill="none" id="UC7-&gt;UC8" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="625.42,610.34,616.3309,606.5467,620.4213,610.4543,616.5138,614.5446,625.42,610.34" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="43" x="517.5" y="608.2887">extend</text><!--MD5=[c8a1dc0368ef22cac2b674079a587a9a]
 @startuml UseCases
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 12
@@ -59,7 +59,7 @@ PlantUML version 1.2020.02(Sun Mar 01 13:22:07 MSK 2020)
 (GPL source distribution)
 Java Runtime: OpenJDK Runtime Environment
 JVM: OpenJDK 64-Bit Server VM
-Java Version: 21.0.12.1+1-LTS
+Java Version: 21.0.13+9-LTS
 Operating System: Linux
 Default Encoding: UTF-8
 Language: en

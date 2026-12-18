@@ -4,33 +4,29 @@ skinparam defaultFontSize 12
 skinparam shadowing false
 autonumber
 
-actor "Сотрудник<br/>деканата" as user
-participant "DebtListView" as view
-participant "DebtReportService" as repsvc
-participant "DebtService" as debtsvc
+actor "Декан" as user
+participant "DebtListListView" as view
+participant "DebtReportService" as rep
+participant "DebtListService" as svc
 participant "DataManager" as dm
 database "PostgreSQL" as db
 participant "OpenPDF" as pdf
-participant "Downloader<br/>(Jmix)" as dl
+participant "Downloader" as dl
 
-user -> view : нажимает «Отчёт PDF»
-view -> repsvc : generateOpenDebtsReport(null)
-activate repsvc
-repsvc -> debtsvc : findOpenDebts()
-debtsvc -> dm : load(Grade/Debt)\nwhere resolved = false
+user -> view : «Отчёт PDF»
+view -> rep : generateDebtsReport()
+activate rep
+rep -> svc : findOpenDebts()
+svc -> dm : load(DebtList), where resolved = false
 dm -> db : SELECT ...
-db --> dm : строки задолженностей
-dm --> debtsvc : List<Debt>
-debtsvc --> repsvc : List<Debt>
-
-repsvc -> pdf : создать Document(A4, landscape)
-repsvc -> repsvc : loadFont("fonts/DejaVuSans.ttf")
-repsvc -> pdf : заголовок + PdfPTable (7 столбцов)
-repsvc -> pdf : строки (ФИО, группа, дисциплина,\nсеместр, вид, дата)
-pdf --> repsvc : byte[] (%PDF-...)
-deactivate repsvc
-
-repsvc --> view : byte[] pdf
-view -> dl : download(pdf, "academic-debts-<дата>.pdf", PDF)
-dl --> user : скачивание файла в браузере
+db --> dm : строки должников
+dm --> svc : List<DebtList>
+svc --> rep : List<DebtList>
+rep -> rep : группировка по группе и дисциплине
+rep -> pdf : Document(A4) + PdfPTable
+pdf --> rep : byte[] (%PDF-)
+deactivate rep
+rep --> view : byte[]
+view -> dl : download(pdf, "debts-report-<дата>.pdf", PDF)
+dl --> user : скачивание файла
 @enduml

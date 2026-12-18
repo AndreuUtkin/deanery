@@ -10,77 +10,60 @@ skinparam classAttributeIconSize 0
 hide circle
 
 class StudentGpaService <<@Service>> {
-  + getGrades(Student) : List<Grade>
-  + calculateAverageGrade(Student) : Double
-  + calculateGroupAverage(StudentGroup, Integer) : Double
+  + getGrades(StudentCard) : List<Grade>
+  + calculateAverageGrade(StudentCard) : Double
   + formatAverage(Double) : String
-  + hasDebt(Student) : boolean
+  + hasDebt(StudentCard) : boolean
 }
-
-class ExamService <<@Service>> {
-  + scheduleExam(Exam) : Exam
-  + syncCalendarEvent(Exam) : void
+class ExamScheduleService <<@Service>> {
+  + scheduleExam(ExamSchedule) : ExamSchedule
+  + syncCalendarEvent(ExamSchedule) : void
 }
-
-class CourseWorkService <<@Service>> {
-  + assignCourseWork(CourseWork) : CourseWork
-  + createDeadlineEvent(CourseWork) : void
-}
-
-class DebtService <<@Service>> {
-  + findOpenDebts() : List<Debt>
-  + findAllDebts() : List<Debt>
-  + generateDebts(StudentGroup, Integer) : List<Debt>
-  + resolve(Debt) : Debt
-}
-
 class CalendarService <<@Service>> {
   + createEvent(...) : CalendarEvent
   + updateEvent(...) : CalendarEvent
   + findEvents(LocalDate, LocalDate) : List<CalendarEvent>
-  + findAllEvents() : List<CalendarEvent>
 }
-
+class DebtListService <<@Service>> {
+  + findOpenDebts() : List<DebtList>
+  + findAllDebts() : List<DebtList>
+  + generateDebts(AcademicGroup) : List<DebtList>
+  + resolve(DebtList) : DebtList
+}
 class DebtReportService <<@Service>> {
-  + generateOpenDebtsReport(StudentGroup) : byte[]
-  - buildPdf(...) : byte[]
+  + generateDebtsReport() : byte[]
+  - buildTable(...) : PdfPTable
   - loadFont(String) : BaseFont
-}
-
-class DemoDataInitializer <<@Component>> {
-  + onApplicationStarted(ApplicationStartedEvent) : void
-  - initData() : void
 }
 
 interface DataManager <<Jmix>> {
   + load(Class) : ...
   + save(entity) : entity
 }
-
 interface SystemAuthenticator <<Jmix>> {
   + runWithSystem(Runnable)
 }
+class DemoDataInitializer <<@Component>> {
+  + onApplicationStarted(...) : void
+}
 
 StudentGpaService --> DataManager
-DebtService --> DataManager
+DebtListService --> DataManager
+ExamScheduleService --> DataManager
+ExamScheduleService --> CalendarService
 CalendarService --> DataManager
-ExamService --> DataManager
-ExamService --> CalendarService
-CourseWorkService --> DataManager
-CourseWorkService --> CalendarService
-DebtReportService --> DebtService
+DebtReportService --> DebtListService
 DemoDataInitializer --> DataManager
 DemoDataInitializer --> SystemAuthenticator
-DemoDataInitializer ..> ExamService
-DemoDataInitializer ..> CourseWorkService
-DemoDataInitializer ..> DebtService
+DemoDataInitializer ..> ExamScheduleService
+DemoDataInitializer ..> DebtListService
 
 note right of StudentGpaService
-  Средний балл = среднее арифметическое
-  непустых значений оценок (Grade.value).
+  Средний балл — среднее арифметическое
+  баллов Grade.score.
 end note
 note right of DebtReportService
-  Генерация PDF через OpenPDF (com.lowagie),
-  встроенный шрифт DejaVuSans → кириллица.
+  PDF (OpenPDF), встроенный шрифт DejaVuSans,
+  группировка: группа → дисциплина.
 end note
 @enduml

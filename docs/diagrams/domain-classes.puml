@@ -20,115 +20,87 @@ abstract class BaseEntity <<@MappedSuperclass>> {
   - deletedDate : OffsetDateTime
 }
 
-class StudentGroup {
+class AcademicGroup {
   - name : String
-  - courseYear : Integer
-  - specialty : String
-  - faculty : String
-}
-
-class Discipline {
-  - name : String
-  - code : String
-  - credits : Integer
-  - department : String
-}
-
-class Student {
-  - lastName : String
-  - firstName : String
-  - middleName : String
-  - recordBookNumber : String
   - enrollmentYear : Integer
-  - status : StudentStatus
-  - group : StudentGroup
+  - curator : String
+}
+class StudentCard {
+  - group : AcademicGroup
+  - lastName, firstName, middleName : String
+  - scholarship : BigDecimal
+  - benefits : String
+  - grades : List<Grade>
+  + getAverageGrade() : Double {computed}
   + getFullName() : String {instanceName}
 }
-
+class Discipline {
+  - name : String
+  - department : String
+  - workload : Integer
+  - semester : Integer
+}
+class Curriculum {
+  - group : AcademicGroup
+  - discipline : Discipline
+  - semester : Integer
+}
 class Grade {
-  - student : Student
+  - student : StudentCard
   - discipline : Discipline
-  - semester : Integer
-  - controlType : ControlType
-  - value : Integer
+  - score : Integer
   - gradeDate : LocalDate
-  - teacher : String
 }
-
-class CourseWork {
-  - student : Student
-  - discipline : Discipline
-  - semester : Integer
+class CourseProject {
   - topic : String
-  - supervisor : String
-  - issueDate : LocalDate
-  - dueDate : LocalDate
-  - status : CourseWorkStatus
-  - grade : Integer
-}
-
-class Exam {
   - discipline : Discipline
-  - group : StudentGroup
-  - examDateTime : LocalDateTime
-  - room : String
-  - examiner : String
-  - controlType : ControlType
-  - calendarEvent : CalendarEvent
+  - requirements : FileRef
 }
-
-class Debt {
-  - student : Student
+class ProjectAssignment {
+  - student : StudentCard
+  - courseProject : CourseProject
+  - status : ProjectStatus
+}
+class DebtList {
+  - student : StudentCard
   - discipline : Discipline
-  - semester : Integer
-  - kind : DebtKind
   - detectedDate : LocalDate
   - resolved : Boolean
   - note : String
 }
-
+class ExamSchedule {
+  - discipline : Discipline
+  - group : AcademicGroup
+  - examDate : LocalDate
+  - examTime : LocalTime
+  - room : String
+  - teacher : String
+  - calendarEvent : CalendarEvent
+}
 class CalendarEvent {
   - title : String
-  - description : String
   - startDateTime : LocalDateTime
   - endDateTime : LocalDateTime
-  - allDay : Boolean
   - eventType : CalendarEventType
-  - group : StudentGroup
+  - group : AcademicGroup
   - discipline : Discipline
 }
-
+class AcademicLeave {
+  - student : StudentCard
+  - reason : String
+  - startDate : LocalDate
+  - endDate : LocalDate
+}
 class User {
   - username : String
   - password : String
-  - firstName : String
-  - lastName : String
-  - email : String
   - active : Boolean
 }
 
-enum StudentStatus {
-  ACTIVE
-  ACADEMIC_LEAVE
-  EXPELLED
-  GRADUATED
-}
-enum ControlType {
-  EXAM
-  CREDIT
-  DIFFERENTIATED_CREDIT
-  COURSEWORK
-}
-enum CourseWorkStatus {
-  ASSIGNED
-  SUBMITTED
-  DEFENDED
-  FAILED
-}
-enum DebtKind {
-  EXAM
-  CREDIT
-  COURSEWORK
+enum ProjectStatus {
+  ISSUED : Выдан
+  IN_PROGRESS : В работе
+  DEFENDED : Защищён
 }
 enum CalendarEventType {
   EXAM
@@ -136,33 +108,34 @@ enum CalendarEventType {
   OTHER
 }
 
-BaseEntity <|-- StudentGroup
+BaseEntity <|-- AcademicGroup
+BaseEntity <|-- StudentCard
 BaseEntity <|-- Discipline
-BaseEntity <|-- Student
+BaseEntity <|-- Curriculum
 BaseEntity <|-- Grade
-BaseEntity <|-- CourseWork
-BaseEntity <|-- Exam
-BaseEntity <|-- Debt
+BaseEntity <|-- CourseProject
+BaseEntity <|-- ProjectAssignment
+BaseEntity <|-- DebtList
+BaseEntity <|-- ExamSchedule
 BaseEntity <|-- CalendarEvent
+BaseEntity <|-- AcademicLeave
 
-StudentGroup "1" o-- "*" Student : group
-Student "1" -- "*" Grade : student
+AcademicGroup "1" -- "*" StudentCard : group
+AcademicGroup "1" -- "*" Curriculum : group
+Discipline "1" -- "*" Curriculum : discipline
+StudentCard "1" -- "*" Grade : student
 Discipline "1" -- "*" Grade : discipline
-Student "1" -- "*" CourseWork : student
-Discipline "1" -- "*" CourseWork : discipline
-StudentGroup "1" -- "*" Exam : group
-Discipline "1" -- "*" Exam : discipline
-Exam "0..1" o-- "0..1" CalendarEvent : calendarEvent
-Student "1" -- "*" Debt : student
-Discipline "1" -- "*" Debt : discipline
-StudentGroup "0..1" -- "*" CalendarEvent : group
-Discipline "0..1" -- "*" CalendarEvent : discipline
+Discipline "1" -- "*" CourseProject : discipline
+StudentCard "1" -- "*" ProjectAssignment : student
+CourseProject "1" -- "*" ProjectAssignment : courseProject
+StudentCard "1" -- "*" DebtList : student
+Discipline "1" -- "*" DebtList : discipline
+Discipline "1" -- "*" ExamSchedule : discipline
+AcademicGroup "1" -- "*" ExamSchedule : group
+ExamSchedule "0..1" o-- "0..1" CalendarEvent : calendarEvent
+StudentCard "1" -- "*" AcademicLeave : student
 
-Student ..> StudentStatus
-Grade ..> ControlType
-Exam ..> ControlType
-CourseWork ..> CourseWorkStatus
-Debt ..> DebtKind
+StudentCard ..> "0..*" Grade : «computed average»
+ProjectAssignment ..> ProjectStatus
 CalendarEvent ..> CalendarEventType
-User ..|> io.jmix.security.authentication.JmixUserDetails
 @enduml

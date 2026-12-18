@@ -1,5 +1,4 @@
 @startuml ERD_Деканат
-' ------------------- ERD (Information Engineering, "вороньи лапки") -------------------
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 12
 skinparam linetype ortho
@@ -11,86 +10,88 @@ skinparam entityHeaderFontColor #FFFFFF
 hide circle
 left to right direction
 
-' ---------- Общие (аудитные) столбцы есть во всех таблицах ----------
-entity "STUDENT_GROUP<br/>Учебная группа" as sg {
+entity "ACADEMIC_GROUP<br/>Учебная группа" as ag {
   * ID : uuid <<PK>>
   --
   NAME : varchar(100)
-  COURSE_YEAR : int
-  SPECIALTY : varchar(255)
-  FACULTY : varchar(255)
+  ENROLLMENT_YEAR : int
+  CURATOR : varchar(255)
+}
+
+entity "STUDENT_CARD<br/>Студенческая карточка" as sc {
+  * ID : uuid <<PK>>
+  --
+  GROUP_ID : uuid <<FK>>
+  LAST_NAME : varchar(100)
+  FIRST_NAME : varchar(100)
+  MIDDLE_NAME : varchar(100)
+  SCHOLARSHIP : numeric(12,2)
+  BENEFITS : varchar(1000)
+  "Средний балл" : (вычисляемый)
 }
 
 entity "DISCIPLINE<br/>Дисциплина" as disc {
   * ID : uuid <<PK>>
   --
   NAME : varchar(255)
-  CODE : varchar(50)
-  CREDITS : int
   DEPARTMENT : varchar(255)
+  WORKLOAD : int
+  SEMESTER : int
 }
 
-entity "STUDENT<br/>Студент" as st {
+entity "CURRICULUM<br/>Учебный план" as cur {
   * ID : uuid <<PK>>
   --
   * GROUP_ID : uuid <<FK>>
-  USER_ID : uuid <<FK>>
-  LAST_NAME : varchar(100)
-  FIRST_NAME : varchar(100)
-  MIDDLE_NAME : varchar(100)
-  RECORD_BOOK_NUMBER : varchar(50)
-  ENROLLMENT_YEAR : int
-  STATUS : varchar(50)
+  * DISCIPLINE_ID : uuid <<FK>>
+  SEMESTER : int
 }
 
-entity "GRADE<br/>Оценка (ведомость)" as gr {
+entity "GRADE<br/>Оценка" as gr {
   * ID : uuid <<PK>>
   --
   * STUDENT_ID : uuid <<FK>>
   * DISCIPLINE_ID : uuid <<FK>>
-  SEMESTER : int
-  CONTROL_TYPE : varchar(50)
-  VALUE_ : int
+  SCORE : int
   GRADE_DATE : date
-  TEACHER : varchar(255)
 }
 
-entity "COURSE_WORK<br/>Курсовая работа" as cw {
+entity "COURSE_PROJECT<br/>Курсовой проект" as cp {
   * ID : uuid <<PK>>
   --
-  * STUDENT_ID : uuid <<FK>>
-  * DISCIPLINE_ID : uuid <<FK>>
-  SEMESTER : int
+  DISCIPLINE_ID : uuid <<FK>>
   TOPIC : varchar(500)
-  SUPERVISOR : varchar(255)
-  ISSUE_DATE : date
-  DUE_DATE : date
-  STATUS : varchar(50)
-  GRADE : int
+  REQUIREMENTS : varchar(255)
 }
 
-entity "EXAM<br/>Экзамен" as ex {
-  * ID : uuid <<PK>>
-  --
-  * DISCIPLINE_ID : uuid <<FK>>
-  * GROUP_ID : uuid <<FK>>
-  CALENDAR_EVENT_ID : uuid <<FK>>
-  EXAM_DATE_TIME : timestamp
-  ROOM : varchar(100)
-  EXAMINER : varchar(255)
-  CONTROL_TYPE : varchar(50)
-}
-
-entity "DEBT<br/>Задолженность" as debt {
+entity "PROJECT_ASSIGNMENT<br/>Назначение проекта" as pa {
   * ID : uuid <<PK>>
   --
   * STUDENT_ID : uuid <<FK>>
-  * DISCIPLINE_ID : uuid <<FK>>
-  SEMESTER : int
-  KIND : varchar(50)
+  * COURSE_PROJECT_ID : uuid <<FK>>
+  STATUS : varchar(50)
+}
+
+entity "DEBT_LIST<br/>Список должников" as dl {
+  * ID : uuid <<PK>>
+  --
+  * STUDENT_ID : uuid <<FK>>
+  DISCIPLINE_ID : uuid <<FK>>
   DETECTED_DATE : date
   RESOLVED : boolean
   NOTE : varchar(1000)
+}
+
+entity "EXAM_SCHEDULE<br/>Расписание экзаменов" as es {
+  * ID : uuid <<PK>>
+  --
+  DISCIPLINE_ID : uuid <<FK>>
+  GROUP_ID : uuid <<FK>>
+  EXAM_DATE : date
+  EXAM_TIME : time
+  ROOM : varchar(100)
+  TEACHER : varchar(255)
+  CALENDAR_EVENT_ID : uuid <<FK>>
 }
 
 entity "CALENDAR_EVENT<br/>Событие календаря" as ce {
@@ -103,7 +104,15 @@ entity "CALENDAR_EVENT<br/>Событие календаря" as ce {
   END_DATE_TIME : timestamp
   ALL_DAY : boolean
   EVENT_TYPE : varchar(50)
-  DESCRIPTION : varchar(1000)
+}
+
+entity "ACADEMIC_LEAVE<br/>Академический отпуск" as al {
+  * ID : uuid <<PK>>
+  --
+  * STUDENT_ID : uuid <<FK>>
+  REASON : varchar(500)
+  START_DATE : date
+  END_DATE : date
 }
 
 entity "USER_<br/>Пользователь" as usr {
@@ -111,44 +120,35 @@ entity "USER_<br/>Пользователь" as usr {
   --
   USERNAME : varchar(255) <<unique>>
   PASSWORD : varchar(255)
-  FIRST_NAME : varchar(255)
-  LAST_NAME : varchar(255)
-  EMAIL : varchar(255)
   ACTIVE : boolean
 }
 
-entity "TEACHING_ASSIGNMENT<br/>Назначение преподавателя" as ta {
-  * ID : uuid <<PK>>
-  --
-  * TEACHER_ID : uuid <<FK>>
-  * DISCIPLINE_ID : uuid <<FK>>
-  * GROUP_ID : uuid <<FK>>
-  SEMESTER : int
-}
+' ---------- Связи ----------
+ag   ||--o{ sc   : "GROUP_ID"
+ag   ||--o{ cur  : "GROUP_ID"
+disc ||--o{ cur  : "DISCIPLINE_ID"
+sc   ||--o{ gr   : "STUDENT_ID"
+disc ||--o{ gr   : "DISCIPLINE_ID"
+disc ||--o{ cp   : "DISCIPLINE_ID"
+sc   ||--o{ pa   : "STUDENT_ID"
+cp   ||--o{ pa   : "COURSE_PROJECT_ID"
+sc   ||--o{ dl   : "STUDENT_ID"
+disc ||--o{ dl   : "DISCIPLINE_ID"
+disc ||--o{ es   : "DISCIPLINE_ID"
+ag   ||--o{ es   : "GROUP_ID"
+es   }o--o| ce   : "CALENDAR_EVENT_ID"
+sc   ||--o{ al   : "STUDENT_ID"
+ag   ||--o{ ce   : "GROUP_ID"
+disc ||--o{ ce   : "DISCIPLINE_ID"
 
-' ------------------- Связи -------------------
-sg    ||--o{ st    : "учится (GROUP_ID)"
-disc  ||--o{ gr    : "по дисциплине"
-st    ||--o{ gr    : "получает"
-st    ||--o{ cw    : "выполняет"
-disc  ||--o{ cw    : "по дисциплине"
-disc  ||--o{ ex    : "сдаётся"
-sg    ||--o{ ex    : "у группы"
-ex    }o--o| ce    : "порождает событие"
-st    ||--o{ debt  : "имеет"
-disc  ||--o{ debt  : "по дисциплине"
-sg    ||--o{ ce    : "касается группы"
-disc  ||--o{ ce    : "касается дисциплины"
-usr   ||--o{ ta    : "ведёт"
-disc  ||--o{ ta    : "по дисциплине"
-sg    ||--o{ ta    : "у группы"
-usr   }o--o| st    : "аккаунт студента"
-
-note bottom of sg
-  Во всех таблицах (кроме USER_ доп. поля) есть
-  стандартные столбцы BaseEntity:
-  VERSION, CREATED_BY, CREATED_DATE,
-  LAST_MODIFIED_BY, LAST_MODIFIED_DATE,
-  DELETED_BY, DELETED_DATE
+note bottom of sc
+  «Средний балл» — вычисляемый (неперсистентный)
+  атрибут @JmixProperty, пересчитывается
+  по коллекции оценок Grade.
+end note
+note bottom of ag
+  Во всех таблицах есть аудитные столбцы BaseEntity:
+  VERSION, CREATED_BY, CREATED_DATE, LAST_MODIFIED_BY,
+  LAST_MODIFIED_DATE, DELETED_BY, DELETED_DATE
 end note
 @enduml

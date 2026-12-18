@@ -7,6 +7,11 @@
 
 ![Главное окно](docs/screenshots/02-main.png)
 
+## Модель данных (Вариант 8)
+
+`AcademicGroup`, `StudentCard`, `Discipline`, `Curriculum`, `Grade`, `CourseProject`,
+`ProjectAssignment`, `DebtList`, `ExamSchedule`, `AcademicLeave` (+ `CalendarEvent` для календаря).
+
 ## Возможности
 
 - **Справочники**: учебные группы, дисциплины, студенты, пользователи.
@@ -76,7 +81,7 @@ docker run -d --name jmix-postgres -e POSTGRES_PASSWORD=postgres \
 src/main/java/com/deanery/
 ├─ DeaneryApplication.java     # точка входа
 ├─ DemoDataInitializer.java    # демонстрационные данные
-├─ entity/                     # BaseEntity + 9 сущностей + 5 перечислений
+├─ entity/                     # BaseEntity + 10 сущностей + перечисления
 ├─ service/                    # GPA, Exam, CourseWork, Debt, Calendar, PDF
 ├─ security/                   # роли, DatabaseUserRepository
 └─ view/                       # экраны (CRUD, ведомость, календарь)

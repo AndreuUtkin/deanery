@@ -4,38 +4,33 @@ skinparam defaultFontSize 12
 skinparam shadowing false
 autonumber
 
-actor "Секретарь<br/>(деканат)" as user
-participant "ExamDetailView" as view
-participant "ExamService" as examsvc
-participant "CalendarService" as calsvc
+actor "Сотрудник<br/>деканата" as user
+participant "ExamScheduleDetailView" as view
+participant "ExamScheduleService" as svc
+participant "CalendarService" as cal
 participant "DataManager" as dm
 database "PostgreSQL" as db
 
-user -> view : заполняет экзамен\n(дисциплина, группа, дата, аудитория)
+user -> view : заполняет экзамен\n(дисциплина, группа, дата, время, аудитория)
 user -> view : «Сохранить»
-view -> examsvc : scheduleExam(exam)
-activate examsvc
-examsvc -> dm : save(exam)
-dm -> db : INSERT/UPDATE exam
-examsvc -> examsvc : syncCalendarEvent(exam)
-
-alt у экзамена ещё нет события
-  examsvc -> calsvc : createEvent(title,\nstart=дата экзамена, end=+1ч30,\nEXAM, группа, дисциплина)
-  calsvc -> dm : save(CalendarEvent)
+view -> svc : syncCalendarEvent(exam)
+activate svc
+svc -> svc : start = date + time,\nend = start + 1ч30
+alt события ещё нет
+  svc -> cal : createEvent(title, ..., EXAM, группа, дисциплина)
+  cal -> dm : save(CalendarEvent)
   dm -> db : INSERT calendar_event
-  examsvc -> exam : setCalendarEvent(event)
+  svc -> view : exam.setCalendarEvent(event)
 else событие уже есть
-  examsvc -> calsvc : updateEvent(event, ...)
+  svc -> cal : updateEvent(event, ...)
 end
+deactivate svc
+view -> dm : save(exam)
+dm -> db : INSERT/UPDATE exam_schedule
+view -> user : уведомление «Сохранено»
 
-examsvc -> dm : save(exam)  ' сохранить ссылку на событие
-dm -> db : UPDATE exam.calendar_event_id
-deactivate examsvc
-view -> user : уведомление «Сохранено»,\nзакрытие окна
-
-note over calsvc
-  Так же формируется событие-дедлайн
-  при назначении курсовой работы
-  (CourseWorkService.createDeadlineEvent).
+note over cal
+  Автоматическое создание события календаря
+  при выставлении даты экзамена.
 end note
 @enduml

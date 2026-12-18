@@ -38,7 +38,7 @@ link cw to db--><path d="M810.2,436.02 C801.38,469.34 779.22,533.63 734,564 C671
 link debtsvc to db--><path d="M401.18,540.17 C384.75,547.74 366.06,556.29 349,564 C324.06,575.28 296.28,587.65 273.08,597.94 " fill="none" id="debtsvc-&gt;db" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="268.51,599.97,278.3589,599.9757,273.0802,597.942,275.114,592.6633,268.51,599.97" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[8ea3b773aacb242670a10d37b4539951]
 link calsvc to db--><path d="M574.63,540.03 C558.96,548.56 540.02,557.84 522,564 C462.98,584.18 394.81,597.75 338.39,606.52 " fill="none" id="calsvc-&gt;db" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="333.31,607.3,342.8119,609.8912,338.2524,606.5429,341.6006,601.9834,333.31,607.3" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[b250e30f71e5c9fd4022ab7a3432610a]
 link lb to db--><path d="M209.32,540.03 C211.82,555.92 215.27,577.82 217.94,594.76 " fill="none" id="lb-&gt;db" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="218.74,599.84,221.2732,590.3225,217.9528,594.9024,213.373,591.582,218.74,599.84" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[b68fc2def77b6fe8d581c6d5a9cd70b7]
-link sec to db--><path d="M1239.73,540.01 C1199.07,548.73 1150.34,558.16 1106,564 C832.3,600.07 507.77,613.34 338.28,618.04 " fill="none" id="sec-&gt;db" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="333.06,618.19,342.1706,621.9313,338.058,618.0472,341.9421,613.9346,333.06,618.19" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[0e4982bb5ef5d7e9007f15769c9676f5]
+link sec to db--><path d="M1239.73,540.01 C1199.07,548.73 1150.34,558.16 1106,564 C832.3,600.07 507.77,613.34 338.28,618.04 " fill="none" id="sec-&gt;db" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="333.06,618.19,342.1706,621.9313,338.058,618.0472,341.9421,613.9346,333.06,618.19" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[c048a8d48c0a7d9b921d0e3a502e0e2a]
 @startuml Architecture
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 12
@@ -110,7 +110,7 @@ PlantUML version 1.2020.02(Sun Mar 01 13:22:07 MSK 2020)
 (GPL source distribution)
 Java Runtime: OpenJDK Runtime Environment
 JVM: OpenJDK 64-Bit Server VM
-Java Version: 21.0.12.1+1-LTS
+Java Version: 21.0.13+9-LTS
 Operating System: Linux
 Default Encoding: UTF-8
 Language: en
