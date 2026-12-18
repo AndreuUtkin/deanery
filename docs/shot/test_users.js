@@ -1,7 +1,7 @@
 const { chromium } = require('playwright-core');
 const BASE = 'http://localhost:8080';
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-const accounts = [['admin','admin'], ['dean','dean'], ['teacher','teacher']];
+const accounts = [['admin','admin'], ['dean','dean'], ['teacher','teacher'], ['student','student']];
 (async () => {
   const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--no-sandbox'] });
   for (const [u, pw] of accounts) {
