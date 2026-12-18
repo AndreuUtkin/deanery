@@ -4,6 +4,9 @@ import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 /**
@@ -29,6 +32,13 @@ public class Discipline extends BaseEntity {
 
     @Column(name = "SEMESTER")
     private Integer semester;
+
+    /**
+     * Преподаватель дисциплины (учётная запись). Используется для row-level доступа.
+     */
+    @JoinColumn(name = "TEACHER_ID")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User teacher;
 
     public String getName() {
         return name;
@@ -60,5 +70,13 @@ public class Discipline extends BaseEntity {
 
     public void setSemester(Integer semester) {
         this.semester = semester;
+    }
+
+    public User getTeacher() {
+        return teacher;
+    }
+
+    public void setTeacher(User teacher) {
+        this.teacher = teacher;
     }
 }

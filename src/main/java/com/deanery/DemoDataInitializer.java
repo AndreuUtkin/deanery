@@ -10,6 +10,7 @@ import com.deanery.entity.Grade;
 import com.deanery.entity.ProjectAssignment;
 import com.deanery.entity.ProjectStatus;
 import com.deanery.entity.StudentCard;
+import com.deanery.entity.User;
 import com.deanery.service.DebtListService;
 import com.deanery.service.ExamScheduleService;
 import io.jmix.core.DataManager;
@@ -112,6 +113,20 @@ public class DemoDataInitializer {
         // Академический отпуск
         createLeave(s5, "Медицинские показания", LocalDate.now().minusMonths(1), LocalDate.now().plusMonths(5));
 
+        // Привязка учётных записей к данным (для row-level доступа)
+        User studentUser = findUser("student");
+        User teacherUser = findUser("teacher");
+        if (studentUser != null) {
+            s1.setUser(studentUser);
+            dataManager.save(s1);
+        }
+        if (teacherUser != null) {
+            for (Discipline d : new Discipline[]{d2, d3, d4}) {
+                d.setTeacher(teacherUser);
+                dataManager.save(d);
+            }
+        }
+
         // Формирование списка должников (оценки < 3)
         debtListService.generateDebts(null);
 
@@ -198,5 +213,13 @@ public class DemoDataInitializer {
         leave.setStartDate(start);
         leave.setEndDate(end);
         dataManager.save(leave);
+    }
+
+    private User findUser(String username) {
+        return dataManager.load(User.class)
+                .query("select u from User u where u.username = :u")
+                .parameter("u", username)
+                .optional()
+                .orElse(null);
     }
 }

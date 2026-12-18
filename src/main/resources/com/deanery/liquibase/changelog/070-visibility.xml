@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <!-- Связь учётных записей с данными (для row-level доступа) -->
+
+    <changeSet id="070-1" author="deanery" context="!cuba">
+        <addColumn tableName="STUDENT_CARD">
+            <column name="USER_ID" type="UUID"/>
+        </addColumn>
+        <addColumn tableName="DISCIPLINE">
+            <column name="TEACHER_ID" type="UUID"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="070-2" author="deanery" context="!cuba">
+        <sql>update STUDENT_CARD set USER_ID = (select id from USER_ where USERNAME = 'student')
+            where LAST_NAME = 'Иванов' and FIRST_NAME = 'Иван'</sql>
+        <sql>update DISCIPLINE set TEACHER_ID = (select id from USER_ where USERNAME = 'teacher')
+            where NAME in ('Программирование', 'Базы данных', 'Физика')</sql>
+    </changeSet>
+
+    <changeSet id="070-3" author="deanery" context="!cuba">
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="22222222-2222-2222-2222-2222222222b1"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="teacher"/>
+            <column name="ROLE_CODE" value="teacher-row-level"/>
+            <column name="ROLE_TYPE" value="row_level"/>
+        </insert>
+        <insert tableName="SEC_ROLE_ASSIGNMENT">
+            <column name="ID" value="33333333-3333-3333-3333-3333333333b1"/>
+            <column name="VERSION" value="1"/>
+            <column name="USERNAME" value="student"/>
+            <column name="ROLE_CODE" value="student-row-level"/>
+            <column name="ROLE_TYPE" value="row_level"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

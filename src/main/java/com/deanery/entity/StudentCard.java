@@ -44,6 +44,13 @@ public class StudentCard extends BaseEntity {
     @Column(name = "BENEFITS", length = 1000)
     private String benefits;
 
+    /**
+     * Учётная запись студента (для ограничения видимости «только свои данные»).
+     */
+    @JoinColumn(name = "USER_ID")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User user;
+
     @OnDelete(DeletePolicy.CASCADE)
     @OneToMany(mappedBy = "student")
     private List<Grade> grades;
@@ -102,6 +109,14 @@ public class StudentCard extends BaseEntity {
 
     public void setGrades(List<Grade> grades) {
         this.grades = grades;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
     /**
