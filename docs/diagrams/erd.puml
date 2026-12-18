@@ -22,6 +22,7 @@ entity "STUDENT_CARD<br/>Студенческая карточка" as sc {
   * ID : uuid <<PK>>
   --
   GROUP_ID : uuid <<FK>>
+  USER_ID : uuid <<FK>>
   LAST_NAME : varchar(100)
   FIRST_NAME : varchar(100)
   MIDDLE_NAME : varchar(100)
@@ -33,6 +34,7 @@ entity "STUDENT_CARD<br/>Студенческая карточка" as sc {
 entity "DISCIPLINE<br/>Дисциплина" as disc {
   * ID : uuid <<PK>>
   --
+  TEACHER_ID : uuid <<FK>>
   NAME : varchar(255)
   DEPARTMENT : varchar(255)
   WORKLOAD : int
@@ -140,11 +142,14 @@ es   }o--o| ce   : "CALENDAR_EVENT_ID"
 sc   ||--o{ al   : "STUDENT_ID"
 ag   ||--o{ ce   : "GROUP_ID"
 disc ||--o{ ce   : "DISCIPLINE_ID"
+usr  ||--o{ sc   : "USER_ID"
+usr  ||--o{ disc : "TEACHER_ID"
 
 note bottom of sc
   «Средний балл» — вычисляемый (неперсистентный)
   атрибут @JmixProperty, пересчитывается
   по коллекции оценок Grade.
+  USER_ID — связь с учётной записью (row-level).
 end note
 note bottom of ag
   Во всех таблицах есть аудитные столбцы BaseEntity:

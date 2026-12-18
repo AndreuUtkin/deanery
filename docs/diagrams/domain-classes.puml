@@ -27,6 +27,7 @@ class AcademicGroup {
 }
 class StudentCard {
   - group : AcademicGroup
+  - user : User
   - lastName, firstName, middleName : String
   - scholarship : BigDecimal
   - benefits : String
@@ -39,6 +40,7 @@ class Discipline {
   - department : String
   - workload : Integer
   - semester : Integer
+  - teacher : User
 }
 class Curriculum {
   - group : AcademicGroup
@@ -134,6 +136,8 @@ Discipline "1" -- "*" ExamSchedule : discipline
 AcademicGroup "1" -- "*" ExamSchedule : group
 ExamSchedule "0..1" o-- "0..1" CalendarEvent : calendarEvent
 StudentCard "1" -- "*" AcademicLeave : student
+StudentCard "*" -- "1" User : user
+Discipline "*" -- "1" User : teacher
 
 StudentCard ..> "0..*" Grade : «computed average»
 ProjectAssignment ..> ProjectStatus

@@ -121,8 +121,8 @@ table(
     ["№", "Сущность", "Таблица", "Назначение", "Ключевые поля"],
     [
         ["1", "AcademicGroup", "ACADEMIC_GROUP", "Учебная группа", "name, enrollmentYear, curator"],
-        ["2", "StudentCard", "STUDENT_CARD", "Студенческая карточка", "group, ФИО, scholarship, benefits, averageGrade (вычисляемый)"],
-        ["3", "Discipline", "DISCIPLINE", "Дисциплина", "name, department, workload, semester"],
+        ["2", "StudentCard", "STUDENT_CARD", "Студенческая карточка", "group, user (учётная запись), ФИО, scholarship, benefits, averageGrade (вычисляемый)"],
+        ["3", "Discipline", "DISCIPLINE", "Дисциплина", "name, department, workload, semester, teacher (учётная запись)"],
         ["4", "Curriculum", "CURRICULUM", "Учебный план", "group, discipline, semester"],
         ["5", "Grade", "GRADE", "Оценка/экзамен", "student, discipline, score, gradeDate"],
         ["6", "CourseProject", "COURSE_PROJECT", "Курсовой проект", "topic, discipline, requirements (файл)"],
@@ -238,8 +238,42 @@ img(f"{SHOTS}/08-debts.png", "Список должников с кнопкой 
 # ------------------------------------------------------------------ 6
 h1("6 Разграничение доступа")
 p("Аутентификация построена на Spring Security и Jmix. Пользователи хранятся в таблице USER_ "
-  "(сущность User реализует JmixUserDetails). Используются роли: FullAccessRole (полный доступ), "
-  "UiMinimalRole (вход и главное окно). Учётная запись по умолчанию — admin / admin.")
+  "(сущность User реализует JmixUserDetails). Доступ к данным ограничивается ролевой моделью: "
+  "ресурсные роли задают права на сущности/экраны, а роли уровня строк (row-level) фильтруют "
+  "набор видимых записей.")
+h2("6.1 Учётные записи")
+table(["Логин", "Пароль", "Роль", "Доступ"], [
+    ["admin", "admin", "Administrator", "Полный доступ + управление пользователями"],
+    ["dean", "dean", "Декан", "Учебные данные и отчёты (без раздела «Пользователи»)"],
+    ["teacher", "teacher", "Преподаватель", "Только свои дисциплины, оценки, экзамены"],
+    ["student", "student", "Студент", "Только свои данные (просмотр)"],
+], caption="Демонстрационные учётные записи")
+h2("6.2 Роли и права")
+table(["Роль", "Тип", "Назначение"], [
+    ["Administrator (system-full-access)", "ресурсная", "Полный доступ ко всем сущностям, экранам и меню"],
+    ["Декан (dean)", "ресурсная", "Полный доступ к учебным данным; экраны User.* запрещены"],
+    ["Преподаватель (teacher)", "ресурсная", "Просмотр данных; изменение — только оценки (Grade)"],
+    ["Студент (student)", "ресурсная", "Только чтение учебных данных"],
+    ["Преподаватель: только свои предметы", "row-level", "Фильтрация строк по текущему пользователю"],
+    ["Студент: только свои данные", "row-level", "Фильтрация строк по текущему пользователю"],
+    ["UI: минимальный доступ (ui-minimal)", "ресурсная", "Вход и главное окно"],
+], caption="Роли приложения")
+h2("6.3 Доступ по строкам (row-level)")
+p("Связи «пользователь ↔ данные»: StudentCard.user — учётная запись студента, "
+  "Discipline.teacher — преподаватель дисциплины. На их основе роли уровня строк (Jmix "
+  "@JpqlRowLevelPolicy) автоматически добавляют условие выборки.")
+table(["Роль", "Сущность", "Условие (JPQL)"], [
+    ["Студент", "StudentCard", "{E}.user.username = :current_user_username"],
+    ["Студент", "Grade", "{E}.student.user.username = :current_user_username"],
+    ["Студент", "ExamSchedule", "группа студента (подзапрос по StudentCard)"],
+    ["Студент", "Discipline / Curriculum", "дисциплины учебного плана группы студента"],
+    ["Преподаватель", "Discipline", "{E}.teacher.username = :current_user_username"],
+    ["Преподаватель", "Grade", "{E}.discipline.teacher.username = :current_user_username"],
+    ["Преподаватель", "ExamSchedule / CourseProject / DebtList", "{E}.discipline.teacher.username = :current_user_username"],
+    ["Преподаватель", "StudentCard / AcademicGroup", "группы, где преподаватель ведёт дисциплины"],
+], caption="Правила доступа по строкам")
+p("Проверено на демонстрационных данных: преподаватель видит 3 свои дисциплины, 10 оценок и "
+  "2 экзамена; студент видит только свои оценки, дисциплины и экзамены своей группы.")
 
 # ------------------------------------------------------------------ 7
 h1("7 Описание классов")
@@ -254,8 +288,8 @@ h2("7.2 Пакет com.deanery.entity — предметная область")
 table(["Класс", "Тип", "Назначение", "Ключевые элементы"], [
     ["BaseEntity", "abstract @MappedSuperclass", "Базовые поля всех сущностей", "id (UUID), version, аудит (7 полей)"],
     ["AcademicGroup", "entity", "Учебная группа", "name, enrollmentYear, curator"],
-    ["StudentCard", "entity", "Студенческая карточка", "group, lastName, firstName, middleName, scholarship, benefits, grades; getAverageGrade() (@JmixProperty), getFullName()"],
-    ["Discipline", "entity", "Дисциплина", "name, department, workload, semester"],
+    ["StudentCard", "entity", "Студенческая карточка", "group, user, lastName, firstName, middleName, scholarship, benefits, grades; getAverageGrade() (@JmixProperty), getFullName()"],
+    ["Discipline", "entity", "Дисциплина", "name, department, workload, semester, teacher"],
     ["Curriculum", "entity", "Учебный план", "group, discipline, semester"],
     ["Grade", "entity", "Оценка/экзамен", "student, discipline, score, gradeDate"],
     ["CourseProject", "entity", "Курсовой проект", "topic, discipline, requirements (FileRef)"],
@@ -285,7 +319,12 @@ h2("7.4 Пакет com.deanery.security — безопасность")
 table(["Класс", "Тип", "Назначение"], [
     ["DatabaseUserRepository", "@Component", "Загрузка пользователей из БД (AbstractDatabaseUserRepository<User>)"],
     ["FullAccessRole", "@ResourceRole", "Полный доступ ко всем сущностям, экранам и меню"],
+    ["DeanRole", "@ResourceRole", "Декан: полный доступ к учебным данным, без управления пользователями"],
+    ["TeacherRole", "@ResourceRole", "Преподаватель: чтение данных, изменение только оценок"],
+    ["StudentRole", "@ResourceRole", "Студент: только чтение учебных данных"],
     ["UiMinimalRole", "@ResourceRole", "Минимальные права: вход и главное окно"],
+    ["TeacherRowLevelRole", "@RowLevelRole", "Фильтрация строк по преподавателю (свои дисциплины/оценки/экзамены)"],
+    ["StudentRowLevelRole", "@RowLevelRole", "Фильтрация строк по студенту (только свои данные)"],
 ], caption="Классы безопасности")
 h2("7.5 Пакет com.deanery.view — экраны")
 table(["Класс(ы)", "Маршрут", "Назначение"], [
@@ -326,6 +365,7 @@ db_table(1, "ACADEMIC_GROUP", "Учебные группы.", [
 db_table(2, "STUDENT_CARD", "Студенческие карточки.", [
     ("ID", "uuid", "PK", "Идентификатор"),
     ("GROUP_ID", "uuid", "FK -> ACADEMIC_GROUP", "Учебная группа"),
+    ("USER_ID", "uuid", "FK -> USER_", "Учётная запись студента (row-level)"),
     ("LAST_NAME", "varchar(100)", "NOT NULL", "Фамилия"),
     ("FIRST_NAME", "varchar(100)", "NOT NULL", "Имя"),
     ("MIDDLE_NAME", "varchar(100)", "—", "Отчество"),
@@ -335,6 +375,7 @@ db_table(2, "STUDENT_CARD", "Студенческие карточки.", [
 ])
 db_table(3, "DISCIPLINE", "Дисциплины.", [
     ("ID", "uuid", "PK", "Идентификатор"),
+    ("TEACHER_ID", "uuid", "FK -> USER_", "Преподаватель дисциплины (row-level)"),
     ("NAME", "varchar(255)", "NOT NULL", "Название"),
     ("DEPARTMENT", "varchar(255)", "—", "Кафедра"),
     ("WORKLOAD", "int", "—", "Трудоёмкость (часы)"),
@@ -486,6 +527,8 @@ GLOSSARY = [
     ("EntityPicker", "Компонент выбора связанной сущности."),
     ("@Subscribe", "Аннотация-обработчик события экрана или действия компонента."),
     ("EnumClass", "Интерфейс Jmix для перечислений, хранимых как строковый код."),
+    ("Ресурсная роль", "Роль Jmix, задающая права на сущности, атрибуты, экраны и меню."),
+    ("Row-level роль", "Роль Jmix, добавляющая условие выборки (JPQL) для ограничения видимых строк."),
     ("Ведомость", "Матрица успеваемости: строки — студенты, столбцы — дисциплины."),
     ("Задолженность", "Несданный экзамен/зачёт или незащищённый курсовой проект."),
     ("Курсовой проект", "Учебная работа студента по дисциплине."),
@@ -522,8 +565,8 @@ FIGS = sum(1 for k, _ in B if k == "img")
 TABS = sum(1 for k, _ in B if k == "table")
 for i, (k, v) in enumerate(B):
     if k == "p" and v == "__ABSTRACT_STATS__":
-        B[i] = ("p", f"Отчёт содержит {FIGS} рисунков, {TABS} таблица, 7 источников, "
-                      f"3 приложения. Графическая часть включает ERD, диаграммы классов, "
+        B[i] = ("p", f"Отчёт содержит рисунков — {FIGS}, таблиц — {TABS}, источников — 7, "
+                      f"приложений — 3. Графическая часть включает ERD, диаграммы классов, "
                       f"компонентов, последовательностей, вариантов использования и алгоритма.")
 
 # ================================================================== MD
