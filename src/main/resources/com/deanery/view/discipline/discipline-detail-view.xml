@@ -18,9 +18,9 @@
     <layout>
         <formLayout id="form" dataContainer="disciplineDc">
             <textField id="nameField" property="name"/>
-            <textField id="codeField" property="code"/>
-            <textField id="creditsField" property="credits"/>
             <textField id="departmentField" property="department"/>
+            <textField id="workloadField" property="workload"/>
+            <textField id="semesterField" property="semester"/>
         </formLayout>
         <hbox id="detailActions">
             <button id="saveAndCloseBtn" action="saveAction"/>

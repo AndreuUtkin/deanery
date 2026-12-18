@@ -7,7 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 /**
- * Дисциплина учебного плана.
+ * Дисциплина.
  */
 @JmixEntity
 @Table(name = "DISCIPLINE")
@@ -18,14 +18,17 @@ public class Discipline extends BaseEntity {
     @Column(name = "NAME", nullable = false, length = 255)
     private String name;
 
-    @Column(name = "CODE", length = 50)
-    private String code;
-
-    @Column(name = "CREDITS")
-    private Integer credits;
-
     @Column(name = "DEPARTMENT", length = 255)
     private String department;
+
+    /**
+     * Трудоёмкость в академических часах.
+     */
+    @Column(name = "WORKLOAD")
+    private Integer workload;
+
+    @Column(name = "SEMESTER")
+    private Integer semester;
 
     public String getName() {
         return name;
@@ -35,27 +38,27 @@ public class Discipline extends BaseEntity {
         this.name = name;
     }
 
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
-
-    public Integer getCredits() {
-        return credits;
-    }
-
-    public void setCredits(Integer credits) {
-        this.credits = credits;
-    }
-
     public String getDepartment() {
         return department;
     }
 
     public void setDepartment(String department) {
         this.department = department;
+    }
+
+    public Integer getWorkload() {
+        return workload;
+    }
+
+    public void setWorkload(Integer workload) {
+        this.workload = workload;
+    }
+
+    public Integer getSemester() {
+        return semester;
+    }
+
+    public void setSemester(Integer semester) {
+        this.semester = semester;
     }
 }

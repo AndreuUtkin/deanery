@@ -12,7 +12,7 @@ import io.jmix.flowui.view.ViewDescriptor;
 @Route(value = "disciplines", layout = MainView.class)
 @ViewController("Discipline.list")
 @ViewDescriptor("discipline-list-view.xml")
-@LookupComponent("disciplinesDataGrid")
-@DialogMode(width = "50em")
+@LookupComponent("disciplinesDcDataGrid")
+@DialogMode(width = "70em")
 public class DisciplineListView extends StandardListView<Discipline> {
 }

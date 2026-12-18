@@ -32,11 +32,8 @@
                     <action id="entityClear" type="entity_clear"/>
                 </actions>
             </entityPicker>
-            <textField id="semesterField" property="semester"/>
-            <comboBox id="controlTypeField" property="controlType"/>
-            <textField id="valueField" property="value"/>
+            <textField id="scoreField" property="score"/>
             <datePicker id="gradeDateField" property="gradeDate"/>
-            <textField id="teacherField" property="teacher"/>
         </formLayout>
         <hbox id="detailActions">
             <button id="saveAndCloseBtn" action="saveAction"/>

@@ -1,9 +1,9 @@
 package com.deanery.service;
 
+import com.deanery.entity.AcademicGroup;
 import com.deanery.entity.CalendarEvent;
 import com.deanery.entity.CalendarEventType;
 import com.deanery.entity.Discipline;
-import com.deanery.entity.StudentGroup;
 import io.jmix.core.DataManager;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Сервис работы с событиями календаря деканата.
+ * Сервис работы с событиями календаря расписания.
  */
 @Service
 public class CalendarService {
@@ -30,7 +30,7 @@ public class CalendarService {
                                      LocalDateTime start,
                                      LocalDateTime end,
                                      CalendarEventType type,
-                                     StudentGroup group,
+                                     AcademicGroup group,
                                      Discipline discipline) {
         CalendarEvent event = dataManager.create(CalendarEvent.class);
         event.setTitle(title);
@@ -64,12 +64,6 @@ public class CalendarService {
                         "order by e.startDateTime")
                 .parameter("from", from.atStartOfDay())
                 .parameter("to", to.plusDays(1).atStartOfDay())
-                .list();
-    }
-
-    public List<CalendarEvent> findAllEvents() {
-        return dataManager.load(CalendarEvent.class)
-                .query("select e from CalendarEvent e order by e.startDateTime")
                 .list();
     }
 }

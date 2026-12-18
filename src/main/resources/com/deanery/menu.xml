@@ -3,18 +3,20 @@
 
     <menu id="analysis" title="Аналитика" opened="true">
         <item view="VedomostView" title="Ведомость"/>
-        <item view="Student.list" title="Студенты"/>
+        <item view="StudentCard.list" title="Студенты"/>
         <item view="Grade.list" title="Оценки"/>
-        <item view="Debt.list" title="Задолженности"/>
+        <item view="DebtList.list" title="Должники"/>
         <item view="CalendarView" title="Календарь"/>
     </menu>
 
     <menu id="study" title="Учебный процесс" opened="true">
-        <item view="StudentGroup.list" title="Группы"/>
+        <item view="AcademicGroup.list" title="Учебные группы"/>
         <item view="Discipline.list" title="Дисциплины"/>
-        <item view="TeachingAssignment.list" title="Назначения преподавателей"/>
-        <item view="CourseWork.list" title="Курсовые работы"/>
-        <item view="Exam.list" title="Экзамены"/>
+        <item view="Curriculum.list" title="Учебные планы"/>
+        <item view="CourseProject.list" title="Курсовые проекты"/>
+        <item view="ProjectAssignment.list" title="Назначения проектов"/>
+        <item view="ExamSchedule.list" title="Расписание экзаменов"/>
+        <item view="AcademicLeave.list" title="Академические отпуска"/>
     </menu>
 
     <menu id="system" title="Система">

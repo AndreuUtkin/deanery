@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <view xmlns="http://jmix.io/schema/flowui/view"
       title="msg://DisciplineListView.title"
-      focusComponent="disciplinesDataGrid">
+      focusComponent="disciplinesDcDataGrid">
     <data readOnly="true">
         <collection id="disciplinesDc" class="com.deanery.entity.Discipline">
             <fetchPlan extends="_base"/>
-            <loader id="disciplinesDl">
-                <query><![CDATA[select e from Discipline e order by e.name]]></query>
+            <loader id="disciplinesDcDl">
+                <query><![CDATA[select e from Discipline e]]></query>
             </loader>
         </collection>
     </data>
@@ -22,16 +22,17 @@
         <action id="discardAction" type="lookup_discard"/>
     </actions>
     <layout>
-        <genericFilter id="genericFilter" dataLoader="disciplinesDl">
+        <genericFilter id="genericFilter" dataLoader="disciplinesDcDl">
             <properties include=".*"/>
         </genericFilter>
         <hbox id="buttonsPanel" classNames="buttons-panel">
-            <button id="createBtn" action="disciplinesDataGrid.create"/>
-            <button id="editBtn" action="disciplinesDataGrid.edit"/>
-            <button id="removeBtn" action="disciplinesDataGrid.remove"/>
-            <simplePagination id="pagination" dataLoader="disciplinesDl"/>
+            <button id="createBtn" action="disciplinesDcDataGrid.create"/>
+            <button id="editBtn" action="disciplinesDcDataGrid.edit"/>
+            <button id="removeBtn" action="disciplinesDcDataGrid.remove"/>
+
+            <simplePagination id="pagination" dataLoader="disciplinesDcDl"/>
         </hbox>
-        <dataGrid id="disciplinesDataGrid" width="100%" minHeight="20em" dataContainer="disciplinesDc">
+        <dataGrid id="disciplinesDcDataGrid" width="100%" minHeight="20em" dataContainer="disciplinesDc">
             <actions>
                 <action id="create" type="list_create"/>
                 <action id="edit" type="list_edit"/>
@@ -39,9 +40,9 @@
             </actions>
             <columns>
                 <column property="name"/>
-                <column property="code"/>
-                <column property="credits"/>
                 <column property="department"/>
+                <column property="workload"/>
+                <column property="semester"/>
             </columns>
         </dataGrid>
         <hbox id="lookupActions" visible="false">

@@ -3,13 +3,7 @@
       title="msg://VedomostView.title">
     <layout>
         <hbox id="filterPanel" classNames="buttons-panel" alignItems="END">
-            <entityPicker id="groupField" label="msg://Vedomost.group" metaClass="StudentGroup">
-                <actions>
-                    <action id="entityLookup" type="entity_lookup"/>
-                    <action id="entityClear" type="entity_clear"/>
-                </actions>
-            </entityPicker>
-            <entityPicker id="disciplineField" label="msg://Vedomost.discipline" metaClass="Discipline">
+            <entityPicker id="groupField" label="msg://Vedomost.group" metaClass="AcademicGroup">
                 <actions>
                     <action id="entityLookup" type="entity_lookup"/>
                     <action id="entityClear" type="entity_clear"/>

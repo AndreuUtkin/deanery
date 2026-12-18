@@ -66,10 +66,10 @@ export PATH="$JAVA_HOME/bin:$PATH"
 echo "==> JAVA_HOME = $JAVA_HOME"
 
 # ---------- 3. Запуск ----------
-if [ -x "./gradlew" ]; then
-  GRADLE="./gradlew"
-elif [ -x "/home/user/.gradle-dist/gradle-8.14.3/bin/gradle" ]; then
+if [ -x "/home/user/.gradle-dist/gradle-8.14.3/bin/gradle" ]; then
   GRADLE="/home/user/.gradle-dist/gradle-8.14.3/bin/gradle"
+elif [ -x "./gradlew" ]; then
+  GRADLE="./gradlew"
 else
   echo "!! Gradle не найден (нет ./gradlew и /home/user/.gradle-dist/gradle-8.14.3)."
   exit 1

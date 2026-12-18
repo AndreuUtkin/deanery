@@ -1,7 +1,6 @@
 package com.deanery.service;
 
-import com.deanery.entity.Debt;
-import com.deanery.entity.StudentGroup;
+import com.deanery.entity.DebtList;
 import com.lowagie.text.Document;
 import com.lowagie.text.Element;
 import com.lowagie.text.Font;
@@ -19,59 +18,47 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
- * Формирование PDF-отчёта по академическим задолженностям.
+ * Формирование PDF-отчёта «Отчёт по задолженностям» с группировкой
+ * по учебным группам и дисциплинам.
  */
 @Service
 public class DebtReportService {
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
-    private final DebtService debtService;
+    private final DebtListService debtListService;
 
     private Font baseFont;
     private Font boldFont;
     private Font titleFont;
+    private Font groupFont;
 
-    public DebtReportService(DebtService debtService) {
-        this.debtService = debtService;
+    public DebtReportService(DebtListService debtListService) {
+        this.debtListService = debtListService;
     }
 
-    /**
-     * Генерирует PDF-отчёт по открытым (непогашенным) задолженностям.
-     *
-     * @param group если задана — отчёт только по указанной группе
-     */
-    public byte[] generateOpenDebtsReport(StudentGroup group) {
-        List<Debt> debts = debtService.findOpenDebts();
-        if (group != null) {
-            debts.removeIf(d -> d.getStudent() == null
-                    || d.getStudent().getGroup() == null
-                    || !group.getId().equals(d.getStudent().getGroup().getId()));
-        }
-        return buildPdf(debts, group);
-    }
-
-    private byte[] buildPdf(List<Debt> debts, StudentGroup group) {
+    public byte[] generateDebtsReport() {
+        List<DebtList> debts = debtListService.findOpenDebts();
         Document document = new Document(PageSize.A4.rotate(), 36, 36, 48, 36);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         try {
             PdfWriter.getInstance(document, out);
             document.open();
-
             initFonts();
 
-            Paragraph title = new Paragraph("Отчёт по академическим задолженностям", titleFont);
+            Paragraph title = new Paragraph("Отчёт по задолженностям", titleFont);
             title.setAlignment(Element.ALIGN_CENTER);
             document.add(title);
 
-            String subtitleText = "Дата формирования: " + LocalDate.now().format(DATE_FORMAT);
-            if (group != null) {
-                subtitleText += "     Группа: " + group.getName();
-            }
-            Paragraph subtitle = new Paragraph(subtitleText, baseFont);
+            Paragraph subtitle = new Paragraph(
+                    "Дата формирования: " + LocalDate.now().format(DATE_FORMAT), baseFont);
             subtitle.setAlignment(Element.ALIGN_CENTER);
             subtitle.setSpacingAfter(16f);
             document.add(subtitle);
@@ -79,8 +66,32 @@ public class DebtReportService {
             if (debts.isEmpty()) {
                 document.add(new Paragraph("Задолженности отсутствуют.", baseFont));
             } else {
-                document.add(buildTable(debts));
-                Paragraph total = new Paragraph("Всего задолженностей: " + debts.size(), boldFont);
+                // Группировка: группа -> дисциплина -> список должников
+                Map<String, Map<String, List<DebtList>>> grouped = debts.stream()
+                        .collect(Collectors.groupingBy(
+                                d -> d.getStudent().getGroup() != null
+                                        ? d.getStudent().getGroup().getName() : "Без группы",
+                                LinkedHashMap::new,
+                                Collectors.groupingBy(
+                                        d -> d.getDiscipline() != null ? d.getDiscipline().getName() : "—",
+                                        LinkedHashMap::new,
+                                        Collectors.toList())));
+
+                for (Map.Entry<String, Map<String, List<DebtList>>> groupEntry : grouped.entrySet()) {
+                    Paragraph groupHeader = new Paragraph("Группа: " + groupEntry.getKey(), groupFont);
+                    groupHeader.setSpacingBefore(12f);
+                    groupHeader.setSpacingAfter(4f);
+                    document.add(groupHeader);
+
+                    for (Map.Entry<String, List<DebtList>> discEntry : groupEntry.getValue().entrySet()) {
+                        Paragraph discHeader = new Paragraph("Дисциплина: " + discEntry.getKey(), boldFont);
+                        discHeader.setSpacingBefore(6f);
+                        discHeader.setSpacingAfter(2f);
+                        document.add(discHeader);
+                        document.add(buildTable(discEntry.getValue()));
+                    }
+                }
+                Paragraph total = new Paragraph("Всего должников: " + debts.size(), boldFont);
                 total.setSpacingBefore(12f);
                 document.add(total);
             }
@@ -92,29 +103,23 @@ public class DebtReportService {
         }
     }
 
-    private PdfPTable buildTable(List<Debt> debts) {
-        PdfPTable table = new PdfPTable(new float[]{1f, 5f, 2.5f, 5f, 1.5f, 4f, 2.5f});
+    private PdfPTable buildTable(List<DebtList> debts) {
+        PdfPTable table = new PdfPTable(new float[]{1f, 5f, 1.5f, 4f, 2.5f});
         table.setWidthPercentage(100);
-
         addHeader(table, "№");
         addHeader(table, "Студент");
-        addHeader(table, "Группа");
-        addHeader(table, "Дисциплина");
-        addHeader(table, "Семестр");
-        addHeader(table, "Вид задолженности");
+        addHeader(table, "Балл");
+        addHeader(table, "Примечание");
         addHeader(table, "Обнаружена");
 
         int index = 1;
-        for (Debt debt : debts) {
-            addCell(table, String.valueOf(index++), false);
-            addCell(table, debt.getStudent() != null ? debt.getStudent().getFullName() : "", false);
-            addCell(table, debt.getStudent() != null && debt.getStudent().getGroup() != null
-                    ? debt.getStudent().getGroup().getName() : "", false);
-            addCell(table, debt.getDiscipline() != null ? debt.getDiscipline().getName() : "", false);
-            addCell(table, debt.getSemester() != null ? String.valueOf(debt.getSemester()) : "", false);
-            addCell(table, debt.getKind() != null ? debt.getKind().getCaption() : "", false);
-            addCell(table, debt.getDetectedDate() != null
-                    ? debt.getDetectedDate().format(DATE_FORMAT) : "", false);
+        for (DebtList debt : debts) {
+            addCell(table, String.valueOf(index++));
+            addCell(table, debt.getStudent() != null ? debt.getStudent().getFullName() : "");
+            addCell(table, debt.getNote() != null && debt.getNote().contains(":")
+                    ? debt.getNote().substring(debt.getNote().indexOf(':') + 1).trim() : "");
+            addCell(table, debt.getNote() != null ? debt.getNote() : "");
+            addCell(table, debt.getDetectedDate() != null ? debt.getDetectedDate().format(DATE_FORMAT) : "");
         }
         return table;
     }
@@ -126,8 +131,8 @@ public class DebtReportService {
         table.addCell(cell);
     }
 
-    private void addCell(PdfPTable table, String text, boolean bold) {
-        PdfPCell cell = new PdfPCell(new Phrase(text, bold ? boldFont : baseFont));
+    private void addCell(PdfPTable table, String text) {
+        PdfPCell cell = new PdfPCell(new Phrase(text, baseFont));
         cell.setPadding(5f);
         table.addCell(cell);
     }
@@ -140,6 +145,7 @@ public class DebtReportService {
         BaseFont bold = loadFont("fonts/DejaVuSans-Bold.ttf");
         baseFont = new Font(regular, 10);
         boldFont = new Font(bold, 10);
+        groupFont = new Font(bold, 13);
         titleFont = new Font(bold, 16);
     }
 
@@ -148,9 +154,8 @@ public class DebtReportService {
             if (in == null) {
                 throw new IOException("Не найден шрифт ресурса: " + resource);
             }
-            byte[] bytes = in.readAllBytes();
             return BaseFont.createFont(resource, BaseFont.IDENTITY_H, BaseFont.EMBEDDED,
-                    true, bytes, null);
+                    true, in.readAllBytes(), null);
         }
     }
 }

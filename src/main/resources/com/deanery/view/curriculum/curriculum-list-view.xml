@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://CurriculumListView.title"
+      focusComponent="curriculaDcDataGrid">
+    <data readOnly="true">
+        <collection id="curriculaDc" class="com.deanery.entity.Curriculum">
+            <fetchPlan extends="_base">
+                <property name="group" fetchPlan="_base"/>
+                <property name="discipline" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="curriculaDcDl">
+                <query><![CDATA[select e from Curriculum e]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="curriculaDcDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createBtn" action="curriculaDcDataGrid.create"/>
+            <button id="editBtn" action="curriculaDcDataGrid.edit"/>
+            <button id="removeBtn" action="curriculaDcDataGrid.remove"/>
+
+            <simplePagination id="pagination" dataLoader="curriculaDcDl"/>
+        </hbox>
+        <dataGrid id="curriculaDcDataGrid" width="100%" minHeight="20em" dataContainer="curriculaDc">
+            <actions>
+                <action id="create" type="list_create"/>
+                <action id="edit" type="list_edit"/>
+                <action id="remove" type="list_remove"/>
+            </actions>
+            <columns>
+                <column property="group"/>
+                <column property="discipline"/>
+                <column property="semester"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectBtn" action="selectAction"/>
+            <button id="discardBtn" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
 /**
- * Событие календаря деканата.
+ * Событие календаря (экзамен и др.). Создаётся автоматически при назначении экзамена.
  */
 @JmixEntity
 @Table(name = "CALENDAR_EVENT")
@@ -40,7 +40,7 @@ public class CalendarEvent extends BaseEntity {
 
     @JoinColumn(name = "GROUP_ID")
     @ManyToOne(fetch = FetchType.LAZY)
-    private StudentGroup group;
+    private AcademicGroup group;
 
     @JoinColumn(name = "DISCIPLINE_ID")
     @ManyToOne(fetch = FetchType.LAZY)
@@ -94,11 +94,11 @@ public class CalendarEvent extends BaseEntity {
         this.eventType = eventType == null ? null : eventType.getId();
     }
 
-    public StudentGroup getGroup() {
+    public AcademicGroup getGroup() {
         return group;
     }
 
-    public void setGroup(StudentGroup group) {
+    public void setGroup(AcademicGroup group) {
         this.group = group;
     }
 

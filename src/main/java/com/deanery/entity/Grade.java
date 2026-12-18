@@ -15,45 +15,35 @@ import jakarta.persistence.Table;
 import java.time.LocalDate;
 
 /**
- * Оценка студента по дисциплине (запись ведомости).
+ * Оценка (результат экзамена) студента по дисциплине.
  */
 @JmixEntity
 @Table(name = "GRADE")
 @Entity
 public class Grade extends BaseEntity {
 
-    @OnDelete(DeletePolicy.CASCADE)
     @JoinColumn(name = "STUDENT_ID", nullable = false)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    private Student student;
+    private StudentCard student;
 
     @JoinColumn(name = "DISCIPLINE_ID", nullable = false)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Discipline discipline;
 
-    @Column(name = "SEMESTER")
-    private Integer semester;
-
-    @Column(name = "CONTROL_TYPE", length = 50)
-    private String controlType;
-
     /**
-     * Оценка по пятибалльной шкале: 2, 3, 4, 5. Для незачёта/неудовлетворительно — 2.
+     * Оценка в баллах (2–5).
      */
-    @Column(name = "VALUE_")
-    private Integer value;
+    @Column(name = "SCORE")
+    private Integer score;
 
     @Column(name = "GRADE_DATE")
     private LocalDate gradeDate;
 
-    @Column(name = "TEACHER", length = 255)
-    private String teacher;
-
-    public Student getStudent() {
+    public StudentCard getStudent() {
         return student;
     }
 
-    public void setStudent(Student student) {
+    public void setStudent(StudentCard student) {
         this.student = student;
     }
 
@@ -65,28 +55,12 @@ public class Grade extends BaseEntity {
         this.discipline = discipline;
     }
 
-    public Integer getSemester() {
-        return semester;
+    public Integer getScore() {
+        return score;
     }
 
-    public void setSemester(Integer semester) {
-        this.semester = semester;
-    }
-
-    public ControlType getControlType() {
-        return controlType == null ? null : ControlType.fromId(controlType);
-    }
-
-    public void setControlType(ControlType controlType) {
-        this.controlType = controlType == null ? null : controlType.getId();
-    }
-
-    public Integer getValue() {
-        return value;
-    }
-
-    public void setValue(Integer value) {
-        this.value = value;
+    public void setScore(Integer score) {
+        this.score = score;
     }
 
     public LocalDate getGradeDate() {
@@ -97,19 +71,11 @@ public class Grade extends BaseEntity {
         this.gradeDate = gradeDate;
     }
 
-    public String getTeacher() {
-        return teacher;
-    }
-
-    public void setTeacher(String teacher) {
-        this.teacher = teacher;
-    }
-
     @InstanceName
-    @DependsOnProperties({"student", "discipline", "value"})
+    @DependsOnProperties({"student", "discipline", "score"})
     public String getInstanceName() {
-        String studentName = student != null ? student.getFullName() : "";
-        String disciplineName = discipline != null ? discipline.getName() : "";
-        return studentName + " — " + disciplineName + (value != null ? " (" + value + ")" : "");
+        String s = student != null ? student.getFullName() : "";
+        String d = discipline != null ? discipline.getName() : "";
+        return s + " — " + d + (score != null ? " (" + score + ")" : "");
     }
 }

@@ -12,7 +12,7 @@ import io.jmix.flowui.view.ViewDescriptor;
 @Route(value = "grades", layout = MainView.class)
 @ViewController("Grade.list")
 @ViewDescriptor("grade-list-view.xml")
-@LookupComponent("gradesDataGrid")
+@LookupComponent("gradesDcDataGrid")
 @DialogMode(width = "70em")
 public class GradeListView extends StandardListView<Grade> {
 }

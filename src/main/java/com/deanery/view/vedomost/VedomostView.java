@@ -1,10 +1,10 @@
 package com.deanery.view.vedomost;
 
+import com.deanery.entity.AcademicGroup;
+import com.deanery.entity.Curriculum;
 import com.deanery.entity.Discipline;
 import com.deanery.entity.Grade;
-import com.deanery.entity.Student;
-import com.deanery.entity.StudentGroup;
-import com.deanery.service.StudentGpaService;
+import com.deanery.entity.StudentCard;
 import com.deanery.view.main.MainView;
 import com.vaadin.flow.component.ClickEvent;
 import com.vaadin.flow.component.grid.Grid;
@@ -25,10 +25,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * Ведомость успеваемости по группе: строки — студенты, столбцы — дисциплины.
+ */
 @Route(value = "vedomost", layout = MainView.class)
 @ViewController("VedomostView")
 @ViewDescriptor("vedomost-view.xml")
@@ -36,17 +40,13 @@ public class VedomostView extends StandardView {
 
     @Autowired
     private DataManager dataManager;
-    @Autowired
-    private StudentGpaService gpaService;
 
     @ViewComponent
     private MessageBundle messageBundle;
     @ViewComponent
     private VerticalLayout gridBox;
     @ViewComponent
-    private EntityPicker<StudentGroup> groupField;
-    @ViewComponent
-    private EntityPicker<Discipline> disciplineField;
+    private EntityPicker<AcademicGroup> groupField;
     @ViewComponent
     private TextField semesterField;
 
@@ -56,65 +56,63 @@ public class VedomostView extends StandardView {
     public void onInit(final InitEvent event) {
         vedomostGrid = new Grid<>(VedomostRow.class, false);
         vedomostGrid.setSizeFull();
-        vedomostGrid.addColumn(VedomostRow::getStudentName)
-                .setHeader(messageBundle.getMessage("Vedomost.student")).setAutoWidth(true);
-        vedomostGrid.addColumn(VedomostRow::getGroupName)
-                .setHeader(messageBundle.getMessage("Vedomost.group")).setAutoWidth(true);
-        vedomostGrid.addColumn(VedomostRow::getControlType)
-                .setHeader(messageBundle.getMessage("Vedomost.controlType")).setAutoWidth(true);
-        vedomostGrid.addColumn(VedomostRow::getGradeValue)
-                .setHeader(messageBundle.getMessage("Vedomost.grade")).setAutoWidth(true);
-        vedomostGrid.addColumn(VedomostRow::getGradeDate)
-                .setHeader(messageBundle.getMessage("Vedomost.date")).setAutoWidth(true);
-        vedomostGrid.addColumn(VedomostRow::getTeacher)
-                .setHeader(messageBundle.getMessage("Vedomost.teacher")).setAutoWidth(true);
-        vedomostGrid.addColumn(VedomostRow::getAverage)
-                .setHeader(messageBundle.getMessage("Vedomost.average")).setAutoWidth(true);
         gridBox.add(vedomostGrid);
     }
 
     @Subscribe("buildBtn")
     public void onBuild(final ClickEvent<JmixButton> event) {
-        StudentGroup group = groupField.getValue();
-        Discipline discipline = disciplineField.getValue();
+        AcademicGroup group = groupField.getValue();
         Integer semester = parseSemester(semesterField.getValue());
-
-        if (group == null || discipline == null) {
+        if (group == null) {
             return;
         }
 
-        List<Student> students = dataManager.load(Student.class)
-                .query("select s from Student s where s.group = :group order by s.lastName, s.firstName")
+        // Дисциплины учебного плана группы (при необходимости — только выбранного семестра)
+        String currQuery = "select c from Curriculum c where c.group = :group"
+                + (semester != null ? " and c.semester = :semester" : "")
+                + " order by c.discipline.name";
+        var currLoader = dataManager.load(Curriculum.class).query(currQuery).parameter("group", group);
+        if (semester != null) {
+            currLoader = currLoader.parameter("semester", semester);
+        }
+        Map<UUID, Discipline> disciplines = new LinkedHashMap<>();
+        for (Curriculum c : currLoader.list()) {
+            if (c.getDiscipline() != null) {
+                disciplines.put(c.getDiscipline().getId(), c.getDiscipline());
+            }
+        }
+
+        // Студенты группы
+        List<StudentCard> students = dataManager.load(StudentCard.class)
+                .query("select s from StudentCard s where s.group = :group order by s.lastName, s.firstName")
                 .parameter("group", group)
                 .list();
 
-        String query = "select g from Grade g where g.student.group = :group and g.discipline = :discipline"
-                + (semester != null ? " and g.semester = :semester" : "");
-        var loader = dataManager.load(Grade.class)
-                .query(query)
-                .parameter("group", group)
-                .parameter("discipline", discipline);
-        if (semester != null) {
-            loader = loader.parameter("semester", semester);
-        }
-
-        Map<UUID, Grade> gradesByStudent = new HashMap<>();
-        for (Grade grade : loader.list()) {
-            gradesByStudent.put(grade.getStudent().getId(), grade);
+        // Оценки: (студент, дисциплина) -> балл
+        Map<String, Integer> scoreByKey = new HashMap<>();
+        String gradeQuery = "select g from Grade g where g.student.group = :group";
+        for (Grade g : dataManager.load(Grade.class).query(gradeQuery).parameter("group", group).list()) {
+            scoreByKey.put(g.getStudent().getId() + ":" + g.getDiscipline().getId(), g.getScore());
         }
 
         List<VedomostRow> rows = new ArrayList<>();
-        for (Student student : students) {
-            Grade grade = gradesByStudent.get(student.getId());
-            String average = gpaService.formatAverage(gpaService.calculateAverageGrade(student));
-            rows.add(new VedomostRow(
-                    student.getFullName(),
-                    group.getName(),
-                    grade != null ? grade.getValue() : null,
-                    grade != null && grade.getControlType() != null ? grade.getControlType().getCaption() : "—",
-                    grade != null && grade.getGradeDate() != null ? grade.getGradeDate().toString() : "—",
-                    grade != null ? grade.getTeacher() : "—",
-                    average));
+        for (StudentCard s : students) {
+            Map<UUID, Integer> scores = new HashMap<>();
+            for (UUID discId : disciplines.keySet()) {
+                scores.put(discId, scoreByKey.get(s.getId() + ":" + discId));
+            }
+            rows.add(new VedomostRow(s.getFullName(), scores));
+        }
+
+        // Динамические столбцы: имя студента + по одному на дисциплину
+        vedomostGrid.removeAllColumns();
+        vedomostGrid.addColumn(VedomostRow::getStudentName)
+                .setHeader(messageBundle.getMessage("Vedomost.student"))
+                .setAutoWidth(true).setFrozen(true);
+        for (Discipline d : disciplines.values()) {
+            vedomostGrid.addColumn(row -> row.getScore(d.getId()))
+                    .setHeader(d.getName())
+                    .setAutoWidth(true);
         }
         vedomostGrid.setItems(rows);
     }

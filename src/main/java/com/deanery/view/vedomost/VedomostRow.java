@@ -1,54 +1,26 @@
 package com.deanery.view.vedomost;
 
+import java.util.Map;
+import java.util.UUID;
+
 /**
- * Строка ведомости для отображения в таблице.
+ * Строка ведомости: студент и его оценки по дисциплинам (по идентификатору дисциплины).
  */
 public class VedomostRow {
 
     private final String studentName;
-    private final String groupName;
-    private final Integer gradeValue;
-    private final String controlType;
-    private final String gradeDate;
-    private final String teacher;
-    private final String average;
+    private final Map<UUID, Integer> scores;
 
-    public VedomostRow(String studentName, String groupName, Integer gradeValue,
-                       String controlType, String gradeDate, String teacher, String average) {
+    public VedomostRow(String studentName, Map<UUID, Integer> scores) {
         this.studentName = studentName;
-        this.groupName = groupName;
-        this.gradeValue = gradeValue;
-        this.controlType = controlType;
-        this.gradeDate = gradeDate;
-        this.teacher = teacher;
-        this.average = average;
+        this.scores = scores;
     }
 
     public String getStudentName() {
         return studentName;
     }
 
-    public String getGroupName() {
-        return groupName;
-    }
-
-    public Integer getGradeValue() {
-        return gradeValue;
-    }
-
-    public String getControlType() {
-        return controlType;
-    }
-
-    public String getGradeDate() {
-        return gradeDate;
-    }
-
-    public String getTeacher() {
-        return teacher;
-    }
-
-    public String getAverage() {
-        return average;
+    public Integer getScore(UUID disciplineId) {
+        return scores.get(disciplineId);
     }
 }
